@@ -293,7 +293,7 @@
                 </div>
             </nav>
 
-            <!-- Status Cloud Supabase & Tombol Cepat di Bawah Sidebar -->
+            <!-- Tombol Cepat di Bawah Sidebar -->
             <div class="p-3 border-t border-slate-800 space-y-2">
                 <div class="grid grid-cols-2 gap-2">
                     <button onclick="exportFullPDFReport()" class="py-2 px-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
@@ -698,7 +698,7 @@
                 <section id="view-pengiriman" class="tab-view hidden space-y-6 fade-in">
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">3. Laporan Pengiriman dengan Foto (POD)</h2>
-                        <p class="text-xs sm:text-sm text-slate-500">Ambil foto langsung via kamera atau pilih foto dari galeri HP dengan kompresi otomatis.</p>
+                        <p class="text-xs sm:text-sm text-slate-500">Ambil foto langsung via kamera atau pilih lebih dari 1 foto dari galeri HP (ukuran asli utuh &amp; kompresi otomatis).</p>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -739,27 +739,30 @@
 
                             <div>
                                 <div class="flex items-center justify-between mb-1">
-                                    <label class="block text-xs font-semibold text-slate-700">Foto Bukti Pengiriman *</label>
+                                    <label class="block text-xs font-semibold text-slate-700">Foto Bukti Pengiriman (Bisa &gt; 1 Foto) *</label>
                                     <span id="pod-compress-badge" class="hidden text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md"></span>
                                 </div>
 
                                 <input type="file" id="pod-photo-camera" accept="image/*" capture="environment" onchange="previewCompressedImage(this, 'pod')" class="hidden">
-                                <input type="file" id="pod-photo-gallery" accept="image/*" onchange="previewCompressedImage(this, 'pod')" class="hidden">
+                                <input type="file" id="pod-photo-gallery" accept="image/*" multiple onchange="previewCompressedImage(this, 'pod')" class="hidden">
 
                                 <div class="grid grid-cols-2 gap-2.5">
                                     <button type="button" onclick="document.getElementById('pod-photo-camera').click()" class="py-2.5 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1.5 transition">
                                         <i class="fa-solid fa-camera"></i> Buka Kamera
                                     </button>
                                     <button type="button" onclick="document.getElementById('pod-photo-gallery').click()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                                        <i class="fa-solid fa-images"></i> Pilih Galeri
+                                        <i class="fa-solid fa-images"></i> Pilih Galeri (Multi)
                                     </button>
                                 </div>
 
-                                <div id="pod-preview-box" class="hidden mt-3 relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-                                    <img id="pod-preview-img" src="" alt="Preview POD" class="w-full h-44 object-cover">
-                                    <button type="button" onclick="clearPhotoInput('pod')" class="absolute top-2 right-2 bg-slate-900/75 text-white text-xs px-2.5 py-1 rounded-lg hover:bg-rose-600 transition">
-                                        <i class="fa-solid fa-trash mr-1"></i> Hapus Foto
-                                    </button>
+                                <div id="pod-preview-box" class="hidden mt-3 space-y-2.5">
+                                    <div class="flex items-center justify-between">
+                                        <span id="pod-photo-count-label" class="text-xs font-bold text-indigo-700">0 Foto Terlampir</span>
+                                        <button type="button" onclick="clearPhotoInput('pod')" class="text-[11px] font-semibold text-rose-600 hover:underline">
+                                            <i class="fa-solid fa-trash-can mr-1"></i> Hapus Semua Foto
+                                        </button>
+                                    </div>
+                                    <div id="pod-preview-list" class="space-y-2.5"></div>
                                 </div>
                             </div>
 
@@ -805,7 +808,7 @@
                 <section id="view-return" class="tab-view hidden space-y-6 fade-in">
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">4. Return Outlet (Pengembalian Barang)</h2>
-                        <p class="text-xs sm:text-sm text-slate-500">Catat barang retur/expired/rusak dari outlet beserta foto kamera atau galeri terkompresi.</p>
+                        <p class="text-xs sm:text-sm text-slate-500">Catat barang retur/expired/rusak dari outlet beserta lebih dari 1 foto kamera atau galeri (rasio asli &amp; kompresi otomatis).</p>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -834,7 +837,7 @@
                                     <select id="return-reason" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-rose-500">
                                         <option value="Rusak">Rusak</option>
                                         <option value="Expired">Expired</option>
-                                        <option value="Tidak Terpakai ">Tidak Terpakai</option>
+                                        <option value="Tidak Terpakai">Tidak Terpakai</option>
                                         <option value="Over Stock">Over Stock</option>
                                     </select>
                                 </div>
@@ -852,27 +855,30 @@
 
                             <div>
                                 <div class="flex items-center justify-between mb-1">
-                                    <label class="block text-xs font-semibold text-slate-700">Foto Kondisi Barang Retur (Opsional)</label>
+                                    <label class="block text-xs font-semibold text-slate-700">Foto Kondisi Barang Retur (Bisa &gt; 1 Foto)</label>
                                     <span id="return-compress-badge" class="hidden text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md"></span>
                                 </div>
 
                                 <input type="file" id="return-photo-camera" accept="image/*" capture="environment" onchange="previewCompressedImage(this, 'return')" class="hidden">
-                                <input type="file" id="return-photo-gallery" accept="image/*" onchange="previewCompressedImage(this, 'return')" class="hidden">
+                                <input type="file" id="return-photo-gallery" accept="image/*" multiple onchange="previewCompressedImage(this, 'return')" class="hidden">
 
                                 <div class="grid grid-cols-2 gap-2.5">
                                     <button type="button" onclick="document.getElementById('return-photo-camera').click()" class="py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold flex items-center justify-center gap-1.5 transition">
                                         <i class="fa-solid fa-camera"></i> Buka Kamera
                                     </button>
                                     <button type="button" onclick="document.getElementById('return-photo-gallery').click()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                                        <i class="fa-solid fa-images"></i> Pilih Galeri
+                                        <i class="fa-solid fa-images"></i> Pilih Galeri (Multi)
                                     </button>
                                 </div>
 
-                                <div id="return-preview-box" class="hidden mt-3 relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-                                    <img id="return-preview-img" src="" alt="Preview Retur" class="w-full h-36 object-cover">
-                                    <button type="button" onclick="clearPhotoInput('return')" class="absolute top-2 right-2 bg-slate-900/75 text-white text-xs px-2.5 py-1 rounded-lg hover:bg-rose-600 transition">
-                                        <i class="fa-solid fa-trash mr-1"></i> Hapus
-                                    </button>
+                                <div id="return-preview-box" class="hidden mt-3 space-y-2.5">
+                                    <div class="flex items-center justify-between">
+                                        <span id="return-photo-count-label" class="text-xs font-bold text-rose-700">0 Foto Terlampir</span>
+                                        <button type="button" onclick="clearPhotoInput('return')" class="text-[11px] font-semibold text-rose-600 hover:underline">
+                                            <i class="fa-solid fa-trash-can mr-1"></i> Hapus Semua Foto
+                                        </button>
+                                    </div>
+                                    <div id="return-preview-list" class="space-y-2.5"></div>
                                 </div>
                             </div>
 
@@ -1345,8 +1351,8 @@
         let appState = loadState();
         let activeTab = 'dashboard';
         let pendingConfirmCallback = null;
-        let currentPodPhotoData = null;
-        let currentReturnPhotoData = null;
+        let currentPodPhotos = [];
+        let currentReturnPhotos = [];
 
         function loadState() {
             try {
@@ -1777,7 +1783,6 @@
                 return;
             }
 
-            // Validasi PIN Driver sesuai data yang dibuat Admin
             const expectedDriverPin = String(selectedFleet.pin || '1234').trim();
             if (enteredPin !== expectedDriverPin) {
                 if (errEl) {
@@ -2633,7 +2638,7 @@
         }
 
         // =====================================================================
-        // PENCARIAN CEPAT OUTLET & KOMPRESI FOTO (POD & RETURN)
+        // PENCARIAN CEPAT OUTLET & MULTI-UPLOAD KOMPRESI FOTO (POD & RETURN)
         // =====================================================================
         function renderQuickOutletDropdown(prefix) {
             const inp = document.getElementById(`${prefix}-outlet-search`);
@@ -2696,66 +2701,133 @@
             }
         }
 
-        function previewCompressedImage(inputEl, prefix) {
-            const file = inputEl.files?.[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                const img = new Image();
-                img.onload = () => {
-                    const maxDim = 900;
-                    let w = img.width;
-                    let h = img.height;
-                    if (w > maxDim || h > maxDim) {
-                        if (w > h) {
-                            h = Math.round((h * maxDim) / w);
-                            w = maxDim;
-                        } else {
-                            w = Math.round((w * maxDim) / h);
-                            h = maxDim;
+        function compressSingleFile(file) {
+            return new Promise((resolve) => {
+                const originalKB = Math.max(1, Math.round(file.size / 1024));
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const maxDim = 850;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
                         }
-                    }
-                    const canvas = document.createElement('canvas');
-                    canvas.width = w;
-                    canvas.height = h;
-                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.72);
-                    const kbSize = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
 
-                    if (prefix === 'pod') {
-                        currentPodPhotoData = compressedDataUrl;
-                    } else {
-                        currentReturnPhotoData = compressedDataUrl;
-                    }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
 
-                    const previewImg = document.getElementById(`${prefix}-preview-img`);
-                    const previewBox = document.getElementById(`${prefix}-preview-box`);
-                    const badge = document.getElementById(`${prefix}-compress-badge`);
-                    if (previewImg) previewImg.src = compressedDataUrl;
-                    if (previewBox) previewBox.classList.remove('hidden');
-                    if (badge) {
-                        badge.textContent = `Terkompresi (${kbSize} KB)`;
-                        badge.classList.remove('hidden');
-                    }
+                        let quality = 0.72;
+                        let compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+                        let kbSize = Math.max(1, Math.round((compressedDataUrl.length * 3) / 4 / 1024));
+
+                        while (kbSize > 150 && quality > 0.35) {
+                            quality -= 0.1;
+                            compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+                            kbSize = Math.max(1, Math.round((compressedDataUrl.length * 3) / 4 / 1024));
+                        }
+
+                        resolve({
+                            dataUrl: compressedDataUrl,
+                            originalKB,
+                            kbSize,
+                            width: img.width,
+                            height: img.height
+                        });
+                    };
+                    img.src = ev.target.result;
                 };
-                img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function previewCompressedImage(inputEl, prefix) {
+            const files = Array.from(inputEl.files || []);
+            if (!files.length) return;
+
+            const results = await Promise.all(files.map(f => compressSingleFile(f)));
+            const targetList = prefix === 'pod' ? currentPodPhotos : currentReturnPhotos;
+            results.forEach(item => targetList.push(item));
+
+            inputEl.value = '';
+            renderPhotoPreviewList(prefix);
+
+            const totalOrig = results.reduce((s, r) => s + r.originalKB, 0);
+            const totalComp = results.reduce((s, r) => s + r.kbSize, 0);
+            showToast(`${results.length} foto ditambahkan (${totalOrig} KB → ${totalComp} KB)`, 'success');
+        }
+
+        function renderPhotoPreviewList(prefix) {
+            const list = prefix === 'pod' ? currentPodPhotos : currentReturnPhotos;
+            const previewBox = document.getElementById(`${prefix}-preview-box`);
+            const previewList = document.getElementById(`${prefix}-preview-list`);
+            const countLabel = document.getElementById(`${prefix}-photo-count-label`);
+            const badge = document.getElementById(`${prefix}-compress-badge`);
+
+            if (!list.length) {
+                previewBox?.classList.add('hidden');
+                badge?.classList.add('hidden');
+                if (previewList) previewList.innerHTML = '';
+                return;
+            }
+
+            previewBox?.classList.remove('hidden');
+            if (countLabel) countLabel.textContent = `${list.length} Foto Terlampir`;
+
+            const totalOrig = list.reduce((s, r) => s + r.originalKB, 0);
+            const totalComp = list.reduce((s, r) => s + r.kbSize, 0);
+            if (badge) {
+                badge.textContent = `${list.length} Foto: ${totalOrig} KB → ${totalComp} KB`;
+                badge.classList.remove('hidden');
+            }
+
+            if (previewList) {
+                previewList.innerHTML = list.map((item, idx) => `
+                    <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                        <img src="${item.dataUrl}" onclick="openImageModal('${item.dataUrl}', 'Foto #${idx + 1} (${item.width}x${item.height})')" alt="Preview Foto ${idx + 1}" class="w-full h-auto max-h-96 object-contain mx-auto block cursor-pointer">
+                        <div class="absolute top-2 left-2 bg-slate-900/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">
+                            #${idx + 1} • ${item.kbSize} KB
+                        </div>
+                        <button type="button" onclick="removeSinglePhotoInput('${prefix}', ${idx})" class="absolute top-2 right-2 bg-slate-900/80 text-white text-xs px-2.5 py-1 rounded-lg hover:bg-rose-600 transition">
+                            <i class="fa-solid fa-trash mr-1"></i> Hapus
+                        </button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function removeSinglePhotoInput(prefix, idx) {
+            if (prefix === 'pod') {
+                currentPodPhotos.splice(idx, 1);
+            } else {
+                currentReturnPhotos.splice(idx, 1);
+            }
+            renderPhotoPreviewList(prefix);
         }
 
         function clearPhotoInput(prefix) {
             if (prefix === 'pod') {
-                currentPodPhotoData = null;
+                currentPodPhotos = [];
             } else {
-                currentReturnPhotoData = null;
+                currentReturnPhotos = [];
             }
             const cam = document.getElementById(`${prefix}-photo-camera`);
             const gal = document.getElementById(`${prefix}-photo-gallery`);
             if (cam) cam.value = '';
             if (gal) gal.value = '';
-            document.getElementById(`${prefix}-preview-box`)?.classList.add('hidden');
-            document.getElementById(`${prefix}-compress-badge`)?.classList.add('hidden');
+            renderPhotoPreviewList(prefix);
         }
 
         // =====================================================================
@@ -2838,8 +2910,8 @@
                 showToast('Lengkapi Outlet, Nomor SJ, dan Penerima.', 'error');
                 return;
             }
-            if (!currentPodPhotoData) {
-                showToast('Silakan ambil atau pilih foto bukti pengiriman terlebih dahulu!', 'warning');
+            if (!currentPodPhotos.length) {
+                showToast('Silakan ambil atau pilih minimal 1 foto bukti pengiriman terlebih dahulu!', 'warning');
                 return;
             }
             if (!podHasSigned) {
@@ -2849,6 +2921,7 @@
 
             const sigCanvas = document.getElementById('pod-signature-canvas');
             const receiverSignature = sigCanvas ? sigCanvas.toDataURL('image/png') : null;
+            const photoUrls = currentPodPhotos.map(p => p.dataUrl);
 
             const newPod = {
                 id: 'pod-' + Date.now(),
@@ -2857,7 +2930,8 @@
                 receiver,
                 status,
                 notes,
-                photo: currentPodPhotoData,
+                photo: photoUrls[0],
+                photos: photoUrls,
                 receiverSignature,
                 time: new Date().toTimeString().slice(0, 5)
             };
@@ -2873,8 +2947,8 @@
             clearPodSignaturePad();
             saveState();
             updateAllUI();
-            addLog(`Laporan POD ${sj} terkirim ke ${outlet} (Penerima: ${receiver})`, 'success');
-            showToast('Laporan pengiriman, foto & TTD penerima berhasil disimpan!', 'success');
+            addLog(`Laporan POD ${sj} terkirim ke ${outlet} (${photoUrls.length} foto, Penerima: ${receiver})`, 'success');
+            showToast(`Laporan pengiriman (${photoUrls.length} foto) & TTD penerima berhasil disimpan!`, 'success');
         }
 
         function deletePodRecord(id) {
@@ -2895,33 +2969,45 @@
                 return;
             }
 
-            list.innerHTML = appState.pods.map(p => `
-                <div class="bg-white rounded-2xl overflow-hidden shadow-xs border border-slate-200 flex flex-col">
-                    <div class="relative h-40 bg-slate-900 cursor-pointer" onclick="openImageModal('${p.photo}', 'POD: ${escapeHtml(p.outlet)} (${escapeHtml(p.sj)})')">
-                        <img src="${p.photo}" alt="POD" class="w-full h-full object-cover">
-                        <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold shadow-xs">${escapeHtml(p.status)}</span>
-                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-slate-950/75 text-white text-[10px] font-mono">${escapeHtml(p.time)}</span>
-                    </div>
-                    <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
-                        <div>
-                            <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(p.outlet)}</h4>
-                            <p class="text-xs text-indigo-700 font-semibold mt-0.5">SJ: ${escapeHtml(p.sj)} • Penerima: ${escapeHtml(p.receiver)}</p>
-                            ${p.notes ? `<p class="text-xs text-slate-500 mt-1">${escapeHtml(p.notes)}</p>` : ''}
-                            ${p.receiverSignature ? `
-                                <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-                                    <span class="text-[11px] font-semibold text-slate-500"><i class="fa-solid fa-signature text-indigo-600 mr-1"></i>TTD Penerima:</span>
-                                    <img src="${p.receiverSignature}" onclick="openImageModal('${p.receiverSignature}', 'TTD Penerima: ${escapeHtml(p.receiver)} (${escapeHtml(p.outlet)})')" alt="TTD Penerima" class="h-10 bg-slate-50 border border-slate-200 rounded-lg px-2 py-0.5 object-contain cursor-pointer">
-                                </div>
-                            ` : ''}
+            list.innerHTML = appState.pods.map(p => {
+                const allPhotos = (Array.isArray(p.photos) && p.photos.length) ? p.photos : (p.photo ? [p.photo] : []);
+                const mainPhoto = allPhotos[0] || '';
+                return `
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-xs border border-slate-200 flex flex-col">
+                        <div class="relative bg-slate-900 cursor-pointer" onclick="openImageModal('${mainPhoto}', 'POD: ${escapeHtml(p.outlet)} (${escapeHtml(p.sj)})')">
+                            <img src="${mainPhoto}" alt="POD" class="w-full h-auto max-h-64 object-contain mx-auto block">
+                            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold shadow-xs">${escapeHtml(p.status)}</span>
+                            ${allPhotos.length > 1 ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-bold shadow-xs"><i class="fa-solid fa-images mr-1"></i>${allPhotos.length} Foto</span>` : ''}
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-slate-950/75 text-white text-[10px] font-mono">${escapeHtml(p.time)}</span>
                         </div>
-                        <div class="flex justify-end pt-2 border-t border-slate-100">
-                            <button type="button" onclick="deletePodRecord('${escapeHtml(p.id)}')" class="text-xs font-semibold text-rose-600 hover:underline">
-                                <i class="fa-solid fa-trash mr-1"></i> Hapus
-                            </button>
+                        ${allPhotos.length > 1 ? `
+                            <div class="px-3 pt-2.5 flex items-center gap-1.5 overflow-x-auto">
+                                ${allPhotos.map((ph, i) => `
+                                    <img src="${ph}" onclick="openImageModal('${ph}', 'POD ${escapeHtml(p.sj)} — Foto #${i + 1}')" class="w-12 h-12 rounded-lg object-cover border border-slate-200 cursor-pointer shrink-0 hover:ring-2 hover:ring-indigo-500">
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                        <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(p.outlet)}</h4>
+                                <p class="text-xs text-indigo-700 font-semibold mt-0.5">SJ: ${escapeHtml(p.sj)} • Penerima: ${escapeHtml(p.receiver)}</p>
+                                ${p.notes ? `<p class="text-xs text-slate-500 mt-1">${escapeHtml(p.notes)}</p>` : ''}
+                                ${p.receiverSignature ? `
+                                    <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                                        <span class="text-[11px] font-semibold text-slate-500"><i class="fa-solid fa-signature text-indigo-600 mr-1"></i>TTD Penerima:</span>
+                                        <img src="${p.receiverSignature}" onclick="openImageModal('${p.receiverSignature}', 'TTD Penerima: ${escapeHtml(p.receiver)} (${escapeHtml(p.outlet)})')" alt="TTD Penerima" class="h-10 bg-slate-50 border border-slate-200 rounded-lg px-2 py-0.5 object-contain cursor-pointer">
+                                    </div>
+                                ` : ''}
+                            </div>
+                            <div class="flex justify-end pt-2 border-t border-slate-100">
+                                <button type="button" onclick="deletePodRecord('${escapeHtml(p.id)}')" class="text-xs font-semibold text-rose-600 hover:underline">
+                                    <i class="fa-solid fa-trash mr-1"></i> Hapus
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         // =====================================================================
@@ -2969,6 +3055,8 @@
                 return;
             }
 
+            const photoUrls = currentReturnPhotos.map(p => p.dataUrl);
+
             appState.returns.unshift({
                 id: 'ret-' + Date.now(),
                 outlet,
@@ -2976,7 +3064,8 @@
                 reason,
                 notes,
                 items,
-                photo: currentReturnPhotoData || null,
+                photo: photoUrls[0] || null,
+                photos: photoUrls,
                 time: new Date().toTimeString().slice(0, 5)
             });
 
@@ -2989,7 +3078,7 @@
             clearPhotoInput('return');
             saveState();
             updateAllUI();
-            addLog(`Return Outlet ${outlet} (${docNo}) dicatat (${items.length} item)`, 'warning');
+            addLog(`Return Outlet ${outlet} (${docNo}) dicatat (${items.length} item, ${photoUrls.length} foto)`, 'warning');
             showToast('Data return outlet berhasil disimpan!', 'success');
         }
 
@@ -3011,28 +3100,37 @@
                 return;
             }
 
-            list.innerHTML = appState.returns.map(r => `
-                <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 flex flex-col sm:flex-row justify-between gap-4">
-                    <div class="space-y-1.5 flex-1">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[11px] font-bold">${escapeHtml(r.docNo)}</span>
-                            <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(r.outlet)}</h4>
-                            <span class="text-[11px] text-slate-400 font-mono">• ${escapeHtml(r.time)}</span>
+            list.innerHTML = appState.returns.map(r => {
+                const allPhotos = (Array.isArray(r.photos) && r.photos.length) ? r.photos : (r.photo ? [r.photo] : []);
+                return `
+                    <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 flex flex-col sm:flex-row justify-between gap-4">
+                        <div class="space-y-1.5 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[11px] font-bold">${escapeHtml(r.docNo)}</span>
+                                <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(r.outlet)}</h4>
+                                <span class="text-[11px] text-slate-400 font-mono">• ${escapeHtml(r.time)}</span>
+                            </div>
+                            <p class="text-xs font-semibold text-amber-700">Alasan: ${escapeHtml(r.reason)}</p>
+                            ${r.notes ? `<p class="text-xs text-slate-500"><i class="fa-solid fa-note-sticky text-rose-400 mr-1"></i>Catatan: ${escapeHtml(r.notes)}</p>` : ''}
+                            <ul class="text-xs text-slate-600 list-disc list-inside space-y-0.5 pt-1">
+                                ${r.items.map(it => `<li>${escapeHtml(it.name)} — <strong>${it.qty} ${escapeHtml(it.unit)}</strong></li>`).join('')}
+                            </ul>
                         </div>
-                        <p class="text-xs font-semibold text-amber-700">Alasan: ${escapeHtml(r.reason)}</p>
-                        ${r.notes ? `<p class="text-xs text-slate-500"><i class="fa-solid fa-note-sticky text-rose-400 mr-1"></i>Catatan: ${escapeHtml(r.notes)}</p>` : ''}
-                        <ul class="text-xs text-slate-600 list-disc list-inside space-y-0.5 pt-1">
-                            ${r.items.map(it => `<li>${escapeHtml(it.name)} — <strong>${it.qty} ${escapeHtml(it.unit)}</strong></li>`).join('')}
-                        </ul>
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                            ${allPhotos.length ? `
+                                <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                                    ${allPhotos.map((ph, idx) => `
+                                        <img src="${ph}" onclick="openImageModal('${ph}', 'Retur: ${escapeHtml(r.outlet)} — Foto #${idx + 1}')" class="w-16 h-16 rounded-xl object-contain bg-slate-100 border border-slate-200 cursor-pointer hover:ring-2 hover:ring-rose-500">
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                            <button type="button" onclick="deleteReturnRecord('${escapeHtml(r.id)}')" class="text-xs font-semibold text-rose-600 hover:underline">
+                                <i class="fa-solid fa-trash mr-1"></i> Hapus
+                            </button>
+                        </div>
                     </div>
-                    <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
-                        ${r.photo ? `<img src="${r.photo}" onclick="openImageModal('${r.photo}', 'Retur: ${escapeHtml(r.outlet)}')" class="w-16 h-16 rounded-xl object-cover border border-slate-200 cursor-pointer">` : ''}
-                        <button type="button" onclick="deleteReturnRecord('${escapeHtml(r.id)}')" class="text-xs font-semibold text-rose-600 hover:underline">
-                            <i class="fa-solid fa-trash mr-1"></i> Hapus
-                        </button>
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         // =====================================================================
