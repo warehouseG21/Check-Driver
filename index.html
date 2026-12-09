@@ -34,56 +34,6 @@
     <!-- Toast Notification -->
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-    <!-- Modal Konfigurasi Backend Supabase -->
-    <div id="supabase-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="closeSupabaseModal()">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 fade-in my-auto" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
-                        <i class="fa-solid fa-database text-lg"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-extrabold text-slate-900 text-base">Koneksi Backend Supabase</h3>
-                        <p class="text-xs text-slate-500">Sinkronisasi real-time database cloud</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeSupabaseModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <form onsubmit="handleSaveSupabaseConfig(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Supabase Project URL *</label>
-                    <input type="url" id="sb-url-input" required placeholder="https://xxxxxxxxxxxx.supabase.co" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Supabase Anon Public Key *</label>
-                    <textarea id="sb-key-input" rows="3" required placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
-                </div>
-
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
-                    <p class="font-bold text-slate-800"><i class="fa-solid fa-circle-info text-blue-600 mr-1"></i> Info Penyimpanan Hybrid:</p>
-                    <p>Data tetap tersimpan otomatis di browser (offline-safe) dan langsung disinkronkan ke tabel <code>logicheck_sessions</code> &amp; <code>logicheck_master_store</code> di Supabase.</p>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-                    <button type="button" onclick="disconnectSupabase()" class="px-3 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold">
-                        Putuskan Koneksi
-                    </button>
-                    <div class="flex gap-2">
-                        <button type="button" onclick="pullFromSupabase(true)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
-                            <i class="fa-solid fa-cloud-arrow-down mr-1"></i> Tarik Data Cloud
-                        </button>
-                        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs">
-                            <i class="fa-solid fa-plug-circle-check mr-1"></i> Simpan &amp; Sinkronkan
-                        </button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <!-- Modal Login Driver / Admin -->
     <div id="login-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in my-auto">
@@ -93,7 +43,7 @@
                         <i class="fa-solid fa-id-badge text-lg"></i>
                     </div>
                     <div>
-                        <h2 class="font-extrabold text-slate-900 text-base">Login Driver atau Kenek</h2>
+                        <h2 class="font-extrabold text-slate-900 text-base">Login Kru Armada</h2>
                         <p class="text-xs text-slate-500">Masuk sebagai Driver atau Admin</p>
                     </div>
                 </div>
@@ -829,6 +779,22 @@
                                 <input type="text" id="pod-notes" placeholder="Contoh: Barang diterima di gudang belakang" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                             </div>
 
+                            <!-- Tanda Tangan Digital Penerima Barang -->
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <label class="block text-xs font-semibold text-slate-700">Tanda Tangan Digital Penerima Barang *</label>
+                                    <button type="button" onclick="clearPodSignaturePad()" class="px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition">
+                                        <i class="fa-solid fa-eraser mr-1"></i> Hapus TTD
+                                    </button>
+                                </div>
+                                <div class="border-2 border-dashed border-slate-300 rounded-xl bg-slate-50 overflow-hidden relative">
+                                    <canvas id="pod-signature-canvas" class="w-full h-32 block touch-none cursor-crosshair"></canvas>
+                                    <span id="pod-signature-placeholder" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs text-slate-400">
+                                        Goreskan tanda tangan penerima di kotak ini
+                                    </span>
+                                </div>
+                            </div>
+
                             <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-xs transition flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-cloud-arrow-up"></i> Simpan Laporan Pengiriman
                             </button>
@@ -877,10 +843,10 @@
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-700 mb-1">Alasan Utama Retur *</label>
                                     <select id="return-reason" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-rose-500">
-                                        <option value="Kemasan Rusak / Penyok">Kemasan Rusak / Penyok</option>
-                                        <option value="Mendekati / Lewat Expired">Mendekati / Lewat Expired</option>
-                                        <option value="Salah Kirim SKU / Varian">Salah Kirim SKU / Varian</option>
-                                        <option value="Over Order / Toko Menolak">Over Order / Toko Menolak</option>
+                                        <option value="Rusak">Rusak</option>
+                                        <option value="Expired">Expired</option>
+                                        <option value="Tidak Terpakai">Tidak Terpakai</option>
+                                        <option value="Over Stock">Over Stock </option>
                                     </select>
                                 </div>
                             </div>
@@ -919,6 +885,11 @@
                                         <i class="fa-solid fa-trash mr-1"></i> Hapus
                                     </button>
                                 </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Return</label>
+                                <input type="text" id="return-notes" placeholder="Contoh: Kardus penyok saat tiba / disetujui kepala toko" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
                             </div>
 
                             <button type="submit" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-xs transition flex items-center justify-center gap-2">
@@ -1218,8 +1189,8 @@
     <!-- JAVASCRIPT LOGIC                                                      -->
     <!-- ===================================================================== -->
     <script>
-        const STORAGE_KEY = 'logicheck_driver_app_v3';
-        const SB_CONFIG_KEY = 'logicheck_supabase_cfg_v1';
+        const STORAGE_KEY = 'https://fguczxkmpikhpsoukegs.supabase.co';
+        const SB_CONFIG_KEY = 'sb_publishable_8cmAGBH6QvSW_PAasy7h_A_ty6w4iDN';
         let supabaseClient = null;
         let sbSyncTimer = null;
 
@@ -2104,248 +2075,26 @@
             if (topTitle) topTitle.textContent = titles[tabName] || 'LogiCheck Driver';
 
             if (tabName === 'ceklis') initSignatureCanvas();
+            if (tabName === 'pengiriman') initPodSignatureCanvas();
             if (tabName === 'rute') renderMasterOutletSuggestions();
             if (tabName === 'report') renderReportModule();
             if (tabName === 'master_outlet') renderMasterOutletPage();
             if (tabName === 'user_login') renderUserLoginPage();
         }
 
-        // =====================================================================
-        // DASHBOARD: KELOLA KRU & ARMADA
-        // =====================================================================
-        function toggleDriverEdit() {
-            const box = document.getElementById('driver-edit-box');
-            if (!box) return;
-            const willShow = box.classList.contains('hidden');
-            box.classList.toggle('hidden');
-            if (willShow) {
-                document.getElementById('input-driver-name').value = appState.driver.name || '';
-                document.getElementById('input-kenek-name').value = appState.driver.kenekName || '';
-                document.getElementById('input-vehicle-plate').value = appState.driver.plate || '';
-                document.getElementById('input-vehicle-type').value = appState.driver.vehicleType || '';
-                renderSavedFleetsList();
-            }
-        }
-
-        function prepareNewFleetEntry() {
-            document.getElementById('input-driver-name').value = '';
-            document.getElementById('input-kenek-name').value = '';
-            document.getElementById('input-vehicle-plate').value = '';
-            document.getElementById('input-vehicle-type').value = 'Colt Diesel Engkel (CDE)';
-            document.getElementById('input-driver-name').focus();
-            showToast('Silakan isi nama Driver, Kenek & Nomor Polisi baru.', 'info');
-        }
-
-        function renderSavedFleetsList() {
-            const container = document.getElementById('saved-fleets-list');
-            if (!container) return;
-            if (!appState.masterFleets.length) {
-                container.innerHTML = `<p class="text-xs text-slate-400 col-span-2">Belum ada data kru & armada tersimpan.</p>`;
-                return;
-            }
-            container.innerHTML = appState.masterFleets.map((f, idx) => {
-                const isCurrent = f.plate === appState.driver.plate && f.driverName === appState.driver.name;
-                return `
-                    <div class="p-3 rounded-xl border ${isCurrent ? 'border-blue-500 bg-blue-50/70' : 'border-slate-200 bg-slate-50/70'} flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-300 font-mono text-[11px] font-bold">${escapeHtml(f.plate)}</span>
-                                ${isCurrent ? '<span class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px] font-bold">AKTIF</span>' : ''}
-                            </div>
-                            <p class="text-xs font-bold text-slate-900 truncate mt-1">Driver: ${escapeHtml(f.driverName)}</p>
-                            <p class="text-[11px] text-slate-600 truncate">Kenek: ${escapeHtml(f.kenekName || '-')} • ${escapeHtml(f.vehicleType)}</p>
-                        </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            ${!isCurrent ? `
-                                <button type="button" onclick="selectSavedFleet(${idx})" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
-                                    Ganti
-                                </button>
-                            ` : ''}
-                            <button type="button" onclick="deleteSavedFleet('${escapeHtml(f.id || '')}')" title="Hapus pasangan ini" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
-                                <i class="fa-solid fa-trash text-xs"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function selectSavedFleet(idx) {
-            const f = appState.masterFleets[idx];
-            if (!f) return;
-            appState.driver = {
-                name: f.driverName,
-                kenekName: f.kenekName || '',
-                plate: f.plate,
-                vehicleType: f.vehicleType
-            };
-            if (appState.auth.role !== 'Admin') {
-                appState.auth.activeUserName = f.driverName;
-            }
-            document.getElementById('input-driver-name').value = f.driverName;
-            document.getElementById('input-kenek-name').value = f.kenekName || '';
-            document.getElementById('input-vehicle-plate').value = f.plate;
-            document.getElementById('input-vehicle-type').value = f.vehicleType;
-            saveState();
-            updateAllUI();
-            renderSavedFleetsList();
-            addLog(`Ganti kru armada: ${f.driverName} & ${f.kenekName || '-'} (${f.plate})`, 'info');
-            showToast(`Kru armada diganti ke ${f.driverName} (${f.plate})`, 'success');
-        }
-
-        function deleteSavedFleet(id) {
-            if (appState.masterFleets.length <= 1) {
-                showToast('Minimal harus tersisa 1 pasangan kru & armada.', 'warning');
-                return;
-            }
-            const target = appState.masterFleets.find(f => f.id === id);
-            if (!target) return;
-            openConfirmModal(
-                'Hapus Pasangan Kru & Armada?',
-                `Hapus ${target.driverName} & ${target.kenekName || '-'} (${target.plate}) dari daftar tersimpan?`,
-                () => {
-                    appState.masterFleets = appState.masterFleets.filter(f => f.id !== id);
-                    saveState();
-                    renderSavedFleetsList();
-                    renderUserLoginPage();
-                    showToast('Pasangan kru & armada dihapus.', 'info');
-                }
-            );
-        }
-
-        function saveCurrentToMasterFleet() {
-            if (!isAdminRole()) return;
-            const driverName = document.getElementById('input-driver-name').value.trim();
-            const kenekName = document.getElementById('input-kenek-name').value.trim();
-            const plate = document.getElementById('input-vehicle-plate').value.trim().toUpperCase();
-            const vehicleType = document.getElementById('input-vehicle-type').value.trim() || 'Colt Diesel Engkel (CDE)';
-            const pin = (document.getElementById('input-driver-pin').value || '1234').trim();
-
-            if (!driverName || !plate || !pin) {
-                showToast('Nama Driver, Nomor Polisi, dan PIN wajib diisi!', 'error');
-                return;
-            }
-            upsertMasterFleet(plate, vehicleType, driverName, kenekName, pin);
-            appState.driver = { name: driverName, kenekName, plate, vehicleType };
-            saveState();
-            updateAllUI();
-            renderSavedFleetsList();
-            addLog(`Admin menyimpan kru, armada & PIN: ${driverName} (${plate})`, 'success');
-            showToast('Pasangan Driver, Armada & PIN disimpan ke daftar!', 'success');
-        }
-
-        function saveDriverProfile() {
-            if (!isAdminRole()) return;
-            const driverName = document.getElementById('input-driver-name').value.trim();
-            const kenekName = document.getElementById('input-kenek-name').value.trim();
-            const plate = document.getElementById('input-vehicle-plate').value.trim().toUpperCase();
-            const vehicleType = document.getElementById('input-vehicle-type').value.trim() || 'Colt Diesel Engkel (CDE)';
-            const pin = (document.getElementById('input-driver-pin').value || '1234').trim();
-
-            if (!driverName || !plate || !pin) {
-                showToast('Nama Driver, Nomor Polisi, dan PIN wajib diisi!', 'error');
-                return;
-            }
-            upsertMasterFleet(plate, vehicleType, driverName, kenekName, pin);
-            appState.driver = { name: driverName, kenekName, plate, vehicleType };
-            saveState();
-            updateAllUI();
-            document.getElementById('driver-edit-box')?.classList.add('hidden');
-            showToast('Profil kru, armada & PIN berhasil diperbarui.', 'success');
-        }
-
-        // =====================================================================
-        // RENDER DASHBOARD & LOGS
-        // =====================================================================
-        function evaluateInspectionStatus() {
-            const allItems = CHECKLIST_TEMPLATE.flatMap(c => c.items);
-            const total = allItems.length;
-            let checkedCount = 0;
-            let warnCount = 0;
-            let badCount = 0;
-
-            allItems.forEach(item => {
-                const val = appState.checklist.items[item.id];
-                if (val) {
-                    checkedCount++;
-                    if (val === 'warn') warnCount++;
-                    if (val === 'bad') badCount++;
-                }
-            });
-
-            if (checkedCount === 0) {
-                return { label: 'Belum Lengkap', badgeClass: 'bg-amber-100 text-amber-800', kpiClass: 'text-amber-600', checkedCount, total };
-            }
-            if (badCount > 0) {
-                return { label: 'Tidak Layak Jalan', badgeClass: 'bg-rose-100 text-rose-800', kpiClass: 'text-rose-600', checkedCount, total };
-            }
-            if (checkedCount < total) {
-                return { label: 'Belum Lengkap', badgeClass: 'bg-amber-100 text-amber-800', kpiClass: 'text-amber-600', checkedCount, total };
-            }
-            if (warnCount > 0) {
-                return { label: 'Layak dengan Catatan', badgeClass: 'bg-amber-100 text-amber-800', kpiClass: 'text-amber-600', checkedCount, total };
-            }
-            return { label: 'Layak Jalan', badgeClass: 'bg-emerald-100 text-emerald-800', kpiClass: 'text-emerald-600', checkedCount, total };
-        }
-
-        function renderDashboard() {
-            const d = appState.driver;
-            const auth = appState.auth;
-
-            document.getElementById('dash-driver-name').textContent = `Driver: ${d.name}`;
-            document.getElementById('dash-vehicle-plate').textContent = d.plate;
-            document.getElementById('dash-kenek-name').innerHTML = `<i class="fa-solid fa-user-group mr-1"></i>Kenek: ${escapeHtml(d.kenekName || '-')}`;
-            document.getElementById('dash-vehicle-type').textContent = `Armada: ${d.vehicleType} • Shift Aktif (${appState.shiftDate})`;
-
-            // Sidebar & Topbar profile
-            document.getElementById('sidebar-role-badge').textContent = auth.role.toUpperCase();
-            document.getElementById('sidebar-role-badge').className = auth.role === 'Admin'
-                ? 'px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 text-[10px] font-bold uppercase'
-                : 'px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30 text-[10px] font-bold uppercase';
-            document.getElementById('sidebar-plate-badge').textContent = d.plate;
-            document.getElementById('sidebar-user-name').textContent = auth.activeUserName || d.name;
-            document.getElementById('sidebar-kenek-name').textContent = `Kenek: ${d.kenekName || '-'}`;
-            document.getElementById('topbar-driver-badge').textContent = `${auth.activeUserName || d.name} (${auth.role})`;
-
-            // KPI Rute
-            const outlets = appState.route.outlets || [];
-            const doneCount = outlets.filter(o => o.status === 'completed').length;
-            const totalOutlets = outlets.length;
-            const pct = totalOutlets > 0 ? Math.round((doneCount / totalOutlets) * 100) : 0;
-            const kmAwal = parseFloat(appState.route.kmAwal);
-            const kmAkhir = parseFloat(appState.route.kmAkhir);
-            const jarak = (!isNaN(kmAwal) && !isNaN(kmAkhir) && kmAkhir >= kmAwal) ? (kmAkhir - kmAwal) : 0;
-
-            document.getElementById('kpi-rute-progress').textContent = `${doneCount} / ${totalOutlets} Outlet`;
-            document.getElementById('kpi-rute-km').textContent = `KM Awal: ${appState.route.kmAwal || '-'} | Jarak: ${jarak} km`;
-            document.getElementById('kpi-rute-bar').style.width = `${pct}%`;
-            document.getElementById('badge-rute').textContent = `${doneCount}/${totalOutlets}`;
-
-            // KPI Ceklis
-            const insp = evaluateInspectionStatus();
-            const kpiCeklis = document.getElementById('kpi-ceklis-status');
-            kpiCeklis.textContent = insp.label;
-            kpiCeklis.className = `text-xl font-extrabold ${insp.kpiClass}`;
-            document.getElementById('kpi-ceklis-detail').textContent = `${insp.checkedCount} / ${insp.total} item inspeksi diperiksa`;
-            document.getElementById('badge-ceklis').textContent = insp.label === 'Layak Jalan' ? 'Layak' : (insp.checkedCount > 0 ? `${insp.checkedCount}/${insp.total}` : 'Belum');
-
-            // KPI POD
-            document.getElementById('kpi-pod-count').textContent = `${appState.pods.length} Bukti Foto`;
-            document.getElementById('badge-pod').textContent = appState.pods.length;
-
-            // KPI Return
-            document.getElementById('kpi-return-count').textContent = `${appState.returns.length} Retur`;
-            document.getElementById('badge-return').textContent = appState.returns.length;
-            document.getElementById('badge-master-outlet').textContent = appState.masterOutlets.length;
-
-            renderLogs();
+        function openImageModal(src, title) {
+            const imgEl = document.getElementById('image-modal-src');
+            const titleEl = document.getElementById('image-modal-title');
+            if (imgEl) imgEl.src = src;
+            if (titleEl) titleEl.textContent = title || 'Pratinjau Foto';
+            document.getElementById('image-modal')?.classList.remove('hidden');
         }
 
         function renderLogs() {
             const list = document.getElementById('activity-log-list');
             if (!list) return;
             if (!appState.logs.length) {
-                list.innerHTML = `<p class="text-xs text-slate-400">Belum ada aktivitas tercatat.</p>`;
+                list.innerHTML = `<p class="text-xs text-slate-400">Belum ada aktivitas.</p>`;
                 return;
             }
             const dotColors = {
@@ -2355,40 +2104,185 @@
                 info: 'bg-blue-500'
             };
             list.innerHTML = appState.logs.map(l => `
-                <div class="flex items-start gap-2.5 text-xs border-b border-slate-100 pb-2">
+                <div class="flex items-start gap-2.5 text-xs p-2 rounded-xl bg-slate-50 border border-slate-100">
                     <span class="w-2 h-2 rounded-full ${dotColors[l.type] || 'bg-blue-500'} mt-1.5 shrink-0"></span>
-                    <div class="flex-1 min-w-0">
+                    <div class="min-w-0 flex-1">
                         <p class="text-slate-700 leading-snug">${escapeHtml(l.text)}</p>
-                        <span class="text-[10px] text-slate-400 font-mono">${escapeHtml(l.time)}</span>
+                        <span class="text-[10px] font-mono text-slate-400">${escapeHtml(l.time)}</span>
                     </div>
                 </div>
             `).join('');
+        }
+
+        function saveCurrentToMasterFleet() {
+            if (!isAdminRole()) return;
+            const driverName = (document.getElementById('input-driver-name')?.value || '').trim();
+            const kenekName = (document.getElementById('input-kenek-name')?.value || '').trim();
+            const plate = (document.getElementById('input-vehicle-plate')?.value || '').trim().toUpperCase();
+            const vehicleType = (document.getElementById('input-vehicle-type')?.value || '').trim() || 'Colt Diesel Engkel (CDE)';
+            const pin = (document.getElementById('input-driver-pin')?.value || '1234').trim();
+
+            if (!driverName || !plate) {
+                showToast('Nama Driver dan Nomor Polisi wajib diisi!', 'error');
+                return;
+            }
+            upsertMasterFleet(plate, vehicleType, driverName, kenekName, pin);
+            saveState();
+            renderSavedFleetsList();
+            addLog(`Admin menambahkan pasangan ${driverName} (${plate}) ke master kru.`, 'success');
+            showToast(`Pasangan ${driverName} (${plate}) disimpan ke daftar!`, 'success');
+        }
+
+        function saveDriverProfile() {
+            if (!isAdminRole()) return;
+            const driverName = (document.getElementById('input-driver-name')?.value || '').trim();
+            const kenekName = (document.getElementById('input-kenek-name')?.value || '').trim();
+            const plate = (document.getElementById('input-vehicle-plate')?.value || '').trim().toUpperCase();
+            const vehicleType = (document.getElementById('input-vehicle-type')?.value || '').trim() || 'Colt Diesel Engkel (CDE)';
+            const pin = (document.getElementById('input-driver-pin')?.value || '1234').trim();
+
+            if (!driverName || !plate) {
+                showToast('Nama Driver dan Nomor Polisi wajib diisi!', 'error');
+                return;
+            }
+            upsertMasterFleet(plate, vehicleType, driverName, kenekName, pin);
+            appState.driver = { name: driverName, kenekName, plate, vehicleType };
+            saveState();
+            updateAllUI();
+            document.getElementById('driver-edit-box')?.classList.add('hidden');
+            addLog(`Profil armada aktif diperbarui: ${driverName} (${plate})`, 'info');
+            showToast('Profil kru & armada aktif berhasil diterapkan!', 'success');
+        }
+
+        function deleteSavedFleet(fleetId) {
+            if (!isAdminRole()) {
+                showToast('Hanya Admin yang dapat menghapus data armada & driver.', 'warning');
+                return;
+            }
+            if (appState.masterFleets.length <= 1) {
+                showToast('Minimal harus tersisa 1 pasangan armada & driver.', 'warning');
+                return;
+            }
+            const target = appState.masterFleets.find(f => f.id === fleetId);
+            if (!target) return;
+            openConfirmModal(
+                'Hapus Pasangan Kru & Armada?',
+                `Hapus ${target.plate} — Driver: ${target.driverName} dari daftar tersimpan?`,
+                () => {
+                    appState.masterFleets = appState.masterFleets.filter(f => f.id !== fleetId);
+                    saveState();
+                    renderSavedFleetsList();
+                    renderUserLoginPage();
+                    populateFleetSelectOptions('login-fleet-select');
+                    showToast('Data kru & armada dihapus.', 'info');
+                }
+            );
+        }
+
+        function renderDashboard() {
+            const roleBadge = document.getElementById('sidebar-role-badge');
+            const plateBadge = document.getElementById('sidebar-plate-badge');
+            const userNameEl = document.getElementById('sidebar-user-name');
+            const kenekNameEl = document.getElementById('sidebar-kenek-name');
+            const topDriverBadge = document.getElementById('topbar-driver-badge');
+
+            const isAdm = isAdminRole();
+            if (roleBadge) {
+                roleBadge.textContent = isAdm ? 'ADMIN' : 'DRIVER';
+                roleBadge.className = isAdm
+                    ? 'px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 text-[10px] font-bold uppercase'
+                    : 'px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30 text-[10px] font-bold uppercase';
+            }
+            if (plateBadge) plateBadge.textContent = appState.driver.plate;
+            if (userNameEl) userNameEl.textContent = isAdm ? (appState.auth.activeUserName || 'Admin') : appState.driver.name;
+            if (kenekNameEl) kenekNameEl.textContent = `Kenek: ${appState.driver.kenekName || '-'}`;
+            if (topDriverBadge) topDriverBadge.textContent = isAdm ? `${appState.auth.activeUserName || 'Admin'} (Admin)` : appState.driver.name;
+
+            const dashDriver = document.getElementById('dash-driver-name');
+            const dashPlate = document.getElementById('dash-vehicle-plate');
+            const dashKenek = document.getElementById('dash-kenek-name');
+            const dashType = document.getElementById('dash-vehicle-type');
+            if (dashDriver) dashDriver.textContent = `Driver: ${appState.driver.name}`;
+            if (dashPlate) dashPlate.textContent = appState.driver.plate;
+            if (dashKenek) dashKenek.innerHTML = `<i class="fa-solid fa-user-group mr-1"></i>Kenek: ${escapeHtml(appState.driver.kenekName || '-')}`;
+            if (dashType) dashType.textContent = `Armada: ${appState.driver.vehicleType} • Shift Aktif`;
+
+            // KPI 1: Rute & GPS KM
+            const totalOutlets = appState.route.outlets.length;
+            const doneOutlets = appState.route.outlets.filter(o => o.status === 'completed').length;
+            const pct = totalOutlets > 0 ? Math.round((doneOutlets / totalOutlets) * 100) : 0;
+            const kmAwal = parseFloat(appState.route.kmAwal);
+            const kmAkhir = parseFloat(appState.route.kmAkhir);
+            const dist = (!isNaN(kmAwal) && !isNaN(kmAkhir) && kmAkhir >= kmAwal) ? (kmAkhir - kmAwal) : 0;
+
+            const kpiRuteProg = document.getElementById('kpi-rute-progress');
+            const kpiRuteKm = document.getElementById('kpi-rute-km');
+            const kpiRuteBar = document.getElementById('kpi-rute-bar');
+            const badgeRute = document.getElementById('badge-rute');
+            if (kpiRuteProg) kpiRuteProg.textContent = `${doneOutlets} / ${totalOutlets} Outlet`;
+            if (kpiRuteKm) kpiRuteKm.textContent = `KM Awal: ${appState.route.kmAwal || '-'} | Jarak: ${dist} km`;
+            if (kpiRuteBar) kpiRuteBar.style.width = `${pct}%`;
+            if (badgeRute) badgeRute.textContent = `${doneOutlets}/${totalOutlets}`;
+
+            // KPI 2: Ceklis Layak Jalan
+            const insp = evaluateInspectionStatus();
+            const kpiCeklisStatus = document.getElementById('kpi-ceklis-status');
+            const kpiCeklisDetail = document.getElementById('kpi-ceklis-detail');
+            const badgeCeklis = document.getElementById('badge-ceklis');
+            if (kpiCeklisStatus) {
+                kpiCeklisStatus.textContent = insp.label;
+                kpiCeklisStatus.className = `text-xl font-extrabold ${insp.textClass}`;
+            }
+            if (kpiCeklisDetail) kpiCeklisDetail.textContent = `${insp.checkedCount} / ${insp.total} item inspeksi diperiksa`;
+            if (badgeCeklis) {
+                badgeCeklis.textContent = insp.shortLabel;
+                badgeCeklis.className = `px-2 py-0.5 text-[10px] rounded-full font-bold ${insp.badgeClass}`;
+            }
+
+            // KPI 3: POD
+            const kpiPod = document.getElementById('kpi-pod-count');
+            const badgePod = document.getElementById('badge-pod');
+            if (kpiPod) kpiPod.textContent = `${appState.pods.length} Bukti Foto`;
+            if (badgePod) badgePod.textContent = appState.pods.length;
+
+            // KPI 4: Return
+            const totalReturnItems = appState.returns.reduce((acc, r) => acc + r.items.reduce((s, i) => s + (i.qty || 0), 0), 0);
+            const kpiRet = document.getElementById('kpi-return-count');
+            const kpiRetSub = document.getElementById('kpi-return-sub');
+            const badgeRet = document.getElementById('badge-return');
+            if (kpiRet) kpiRet.textContent = `${appState.returns.length} Retur`;
+            if (kpiRetSub) kpiRetSub.textContent = `Total ${totalReturnItems} unit barang ditarik`;
+            if (badgeRet) badgeRet.textContent = appState.returns.length;
+
+            const badgeMo = document.getElementById('badge-master-outlet');
+            if (badgeMo) badgeMo.textContent = appState.masterOutlets.length;
+
+            renderLogs();
         }
 
         // =====================================================================
         // MODUL 1: RUTE & GPS KM
         // =====================================================================
         function updateKmValues() {
-            appState.route.kmAwal = document.getElementById('input-km-awal').value;
-            appState.route.kmAkhir = document.getElementById('input-km-akhir').value;
+            appState.route.kmAwal = document.getElementById('input-km-awal')?.value || '';
+            appState.route.kmAkhir = document.getElementById('input-km-akhir')?.value || '';
             saveState();
             renderRouteModule();
             renderDashboard();
         }
 
         function captureTripGPS(type) {
-            showToast(`Mengambil koordinat GPS ${type === 'awal' ? 'Awal' : 'Akhir'}...`, 'info');
             fetchGPSLocation((coords) => {
                 if (type === 'awal') {
                     appState.route.gpsAwal = coords;
-                    addLog(`GPS KM Awal direkam (${coords.lat}, ${coords.lng})`, 'success');
+                    addLog(`GPS KM Awal diambil (${coords.lat}, ${coords.lng})`, 'info');
                 } else {
                     appState.route.gpsAkhir = coords;
-                    addLog(`GPS KM Akhir direkam (${coords.lat}, ${coords.lng})`, 'success');
+                    addLog(`GPS KM Akhir diambil (${coords.lat}, ${coords.lng})`, 'info');
                 }
                 saveState();
                 renderRouteModule();
-                showToast(`Koordinat GPS ${type === 'awal' ? 'Awal' : 'Akhir'} tersimpan!`, 'success');
+                showToast(`Koordinat GPS ${type === 'awal' ? 'Awal' : 'Akhir'} berhasil direkam!`, 'success');
             });
         }
 
@@ -2403,36 +2297,36 @@
 
         function clearOutletMasterSearch() {
             const inp = document.getElementById('outlet-master-search');
-            if (inp) {
-                inp.value = '';
-                renderMasterOutletSuggestions();
-            }
+            if (inp) inp.value = '';
+            renderMasterOutletSuggestions();
         }
 
         function renderMasterOutletSuggestions() {
-            const box = document.getElementById('master-outlet-suggestions');
+            const container = document.getElementById('master-outlet-suggestions');
             const countEl = document.getElementById('master-outlet-count');
-            const q = (document.getElementById('outlet-master-search')?.value || '').trim().toLowerCase();
             if (countEl) countEl.textContent = `${appState.masterOutlets.length} Outlet Tersimpan`;
-            if (!box) return;
+            if (!container) return;
 
-            const filtered = appState.masterOutlets.filter(o =>
+            const q = (document.getElementById('outlet-master-search')?.value || '').trim().toLowerCase();
+            const matches = appState.masterOutlets.filter(o =>
                 o.name.toLowerCase().includes(q) || o.address.toLowerCase().includes(q)
             );
 
-            if (!filtered.length) {
-                box.innerHTML = `<div class="p-3 text-xs text-slate-500">Tidak ditemukan di daftar master. Anda bisa langsung mengisi form di bawah.</div>`;
+            if (!matches.length) {
+                container.innerHTML = `<div class="p-3 text-xs text-slate-400 text-center">Outlet tidak ditemukan di master. Isi manual di bawah.</div>`;
                 return;
             }
 
-            box.innerHTML = filtered.map(o => `
-                <button type="button" onclick="selectMasterOutletForRoute('${escapeHtml(o.id)}')" class="w-full p-2.5 text-left hover:bg-blue-50 flex items-center justify-between gap-2 transition">
+            container.innerHTML = matches.map(o => `
+                <div class="p-2.5 hover:bg-blue-50/70 flex items-center justify-between gap-2 transition">
                     <div class="min-w-0">
                         <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(o.name)}</p>
                         <p class="text-[11px] text-slate-500 truncate">${escapeHtml(o.address)}</p>
                     </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-700 text-[11px] font-bold shrink-0">Pilih</span>
-                </button>
+                    <button type="button" onclick="selectMasterOutletForRoute('${escapeHtml(o.id)}')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shrink-0">
+                        Pilih
+                    </button>
+                </div>
             `).join('');
         }
 
@@ -2442,7 +2336,7 @@
             document.getElementById('new-outlet-name').value = found.name;
             document.getElementById('new-outlet-address').value = found.address;
             document.getElementById('new-outlet-note').value = found.defaultNote || '';
-            showToast(`Outlet "${found.name}" dipilih.`, 'info');
+            showToast(`Data "${found.name}" diisikan ke form rute.`, 'info');
         }
 
         function handleAddOutlet(e) {
@@ -2465,7 +2359,7 @@
             });
 
             if (saveMaster) {
-                const exists = appState.masterOutlets.some(o => o.name.toLowerCase() === name.toLowerCase());
+                const exists = appState.masterOutlets.some(m => m.name.toLowerCase() === name.toLowerCase());
                 if (!exists) {
                     appState.masterOutlets.unshift({
                         id: 'mo-' + Date.now(),
@@ -2481,49 +2375,51 @@
             saveState();
             updateAllUI();
             addLog(`Menambahkan outlet rute: ${name}`, 'info');
-            showToast('Outlet berhasil ditambahkan ke daftar rute.', 'success');
+            showToast(`Outlet "${name}" ditambahkan ke daftar rute.`, 'success');
         }
 
-        function checkInOutletGPS(outletId) {
-            const outlet = appState.route.outlets.find(o => o.id === outletId);
-            if (!outlet) return;
+        function checkInOutletGPS(id) {
+            const out = appState.route.outlets.find(o => o.id === id);
+            if (!out) return;
             fetchGPSLocation((coords) => {
-                outlet.gps = coords;
-                outlet.checkInTime = coords.timestamp;
+                out.gps = coords;
+                out.checkInTime = coords.timestamp;
                 saveState();
                 renderRouteModule();
-                addLog(`Check-in GPS di ${outlet.name} (${coords.lat}, ${coords.lng})`, 'info');
-                showToast(`Check-in GPS di ${outlet.name} berhasil!`, 'success');
+                addLog(`Check-in GPS di ${out.name} (${coords.lat}, ${coords.lng})`, 'info');
+                showToast(`Check-in GPS di ${out.name} berhasil!`, 'success');
             });
         }
 
-        function toggleOutletCompleted(outletId) {
-            const outlet = appState.route.outlets.find(o => o.id === outletId);
-            if (!outlet) return;
-            outlet.status = outlet.status === 'completed' ? 'pending' : 'completed';
+        function toggleOutletCompleted(id) {
+            const out = appState.route.outlets.find(o => o.id === id);
+            if (!out) return;
+            out.status = out.status === 'completed' ? 'pending' : 'completed';
             saveState();
             updateAllUI();
-            addLog(`Outlet ${outlet.name} ditandai ${outlet.status === 'completed' ? 'Selesai' : 'Menunggu'}`, 'success');
+            if (out.status === 'completed') {
+                addLog(`Kunjungan outlet ${out.name} selesai.`, 'success');
+            }
         }
 
-        function removeRouteOutlet(outletId) {
-            appState.route.outlets = appState.route.outlets.filter(o => o.id !== outletId);
+        function removeRouteOutlet(id) {
+            appState.route.outlets = appState.route.outlets.filter(o => o.id !== id);
             saveState();
             updateAllUI();
-            showToast('Outlet dihapus dari rute.', 'info');
+            showToast('Outlet dihapus dari daftar rute.', 'info');
         }
 
         function renderRouteModule() {
-            const inpAwal = document.getElementById('input-km-awal');
-            const inpAkhir = document.getElementById('input-km-akhir');
-            if (inpAwal && document.activeElement !== inpAwal) inpAwal.value = appState.route.kmAwal || '';
-            if (inpAkhir && document.activeElement !== inpAkhir) inpAkhir.value = appState.route.kmAkhir || '';
+            const kmAwalInp = document.getElementById('input-km-awal');
+            const kmAkhirInp = document.getElementById('input-km-akhir');
+            if (kmAwalInp && document.activeElement !== kmAwalInp) kmAwalInp.value = appState.route.kmAwal || '';
+            if (kmAkhirInp && document.activeElement !== kmAkhirInp) kmAkhirInp.value = appState.route.kmAkhir || '';
 
-            const kmAwal = parseFloat(appState.route.kmAwal);
-            const kmAkhir = parseFloat(appState.route.kmAkhir);
-            const jarak = (!isNaN(kmAwal) && !isNaN(kmAkhir) && kmAkhir >= kmAwal) ? (kmAkhir - kmAwal) : 0;
-            const totalKmBadge = document.getElementById('rute-total-km-badge');
-            if (totalKmBadge) totalKmBadge.textContent = `${jarak} km`;
+            const kmA = parseFloat(appState.route.kmAwal);
+            const kmB = parseFloat(appState.route.kmAkhir);
+            const dist = (!isNaN(kmA) && !isNaN(kmB) && kmB >= kmA) ? (kmB - kmA) : 0;
+            const distBadge = document.getElementById('rute-total-km-badge');
+            if (distBadge) distBadge.textContent = `${dist} km`;
 
             const gpsAwalBox = document.getElementById('gps-awal-box');
             if (gpsAwalBox) {
@@ -2544,7 +2440,7 @@
             const list = document.getElementById('outlet-route-list');
             if (!list) return;
             if (!appState.route.outlets.length) {
-                list.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">Belum ada outlet tujuan rute. Klik "+ Tambah Outlet Rute".</div>`;
+                list.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">Belum ada daftar outlet pada rute hari ini. Klik "Tambah Outlet Rute".</div>`;
                 return;
             }
 
@@ -2552,21 +2448,21 @@
                 const isDone = o.status === 'completed';
                 return `
                     <div class="p-4 rounded-xl border ${isDone ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="flex items-start gap-3 min-w-0">
+                        <div class="flex items-start gap-3">
                             <div class="w-7 h-7 rounded-full ${isDone ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-white'} text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                                ${idx + 1}
+                                ${isDone ? '<i class="fa-solid fa-check"></i>' : (idx + 1)}
                             </div>
-                            <div class="min-w-0">
+                            <div>
                                 <div class="flex flex-wrap items-center gap-2">
                                     <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(o.name)}</h4>
-                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isDone ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
-                                        ${isDone ? 'Selesai Dikirim' : 'Menunggu Kunjungan'}
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                        ${isDone ? 'Selesai' : 'Menunggu Kunjungan'}
                                     </span>
                                 </div>
-                                <p class="text-xs text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>${escapeHtml(o.address)}</p>
+                                <p class="text-xs text-slate-600 mt-0.5"><i class="fa-solid fa-map-pin text-rose-500 mr-1"></i>${escapeHtml(o.address)}</p>
                                 <p class="text-[11px] text-slate-500 mt-0.5">
-                                    ${o.note ? `<i class="fa-solid fa-box mr-1 text-blue-500"></i>${escapeHtml(o.note)} • ` : ''}
-                                    ${o.gps ? `<span class="text-emerald-700 font-semibold"><i class="fa-solid fa-check-circle mr-1"></i>GPS: ${o.gps.lat}, ${o.gps.lng} (${o.checkInTime})</span>` : 'Belum check-in GPS'}
+                                    ${o.note ? `<span class="font-medium text-slate-700">${escapeHtml(o.note)}</span> • ` : ''}
+                                    ${o.gps ? `<span class="text-blue-700 font-mono"><i class="fa-solid fa-satellite mr-1"></i>${o.gps.lat}, ${o.gps.lng} (${o.checkInTime})</span>` : 'Belum check-in GPS'}
                                 </p>
                             </div>
                         </div>
@@ -2577,7 +2473,7 @@
                             <button type="button" onclick="toggleOutletCompleted('${escapeHtml(o.id)}')" class="px-3 py-1.5 rounded-xl ${isDone ? 'bg-slate-200 text-slate-700' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} text-xs font-semibold transition">
                                 <i class="fa-solid fa-check mr-1"></i> ${isDone ? 'Batal Selesai' : 'Selesai'}
                             </button>
-                            <button type="button" onclick="removeRouteOutlet('${escapeHtml(o.id)}')" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus Outlet">
+                            <button type="button" onclick="removeRouteOutlet('${escapeHtml(o.id)}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600">
                                 <i class="fa-solid fa-trash text-xs"></i>
                             </button>
                         </div>
@@ -2587,8 +2483,68 @@
         }
 
         // =====================================================================
-        // MODUL 2: CEKLIS LAYAK JALAN & TANDA TANGAN DIGITAL
+        // MODUL 2: CEKLIS LAYAK JALAN (P2H) & TANDA TANGAN DRIVER
         // =====================================================================
+        function evaluateInspectionStatus() {
+            const allItems = CHECKLIST_TEMPLATE.flatMap(c => c.items);
+            const total = allItems.length;
+            let checkedCount = 0;
+            let warnCount = 0;
+            let badCount = 0;
+
+            allItems.forEach(it => {
+                const val = appState.checklist.items[it.id];
+                if (val) {
+                    checkedCount++;
+                    if (val === 'warn') warnCount++;
+                    if (val === 'bad') badCount++;
+                }
+            });
+
+            if (badCount > 0) {
+                return {
+                    label: 'Tidak Layak Jalan',
+                    shortLabel: 'Rusak',
+                    checkedCount,
+                    total,
+                    textClass: 'text-rose-600',
+                    badgeClass: 'bg-rose-500/20 text-rose-300',
+                    pillClass: 'bg-rose-100 text-rose-800'
+                };
+            }
+            if (checkedCount < total) {
+                return {
+                    label: 'Belum Lengkap',
+                    shortLabel: `${checkedCount}/${total}`,
+                    checkedCount,
+                    total,
+                    textClass: 'text-amber-600',
+                    badgeClass: 'bg-amber-500/20 text-amber-300',
+                    pillClass: 'bg-amber-100 text-amber-800'
+                };
+            }
+            if (warnCount > 0) {
+                return {
+                    label: 'Layak dengan Catatan',
+                    shortLabel: 'Catatan',
+                    checkedCount,
+                    total,
+                    textClass: 'text-amber-600',
+                    badgeClass: 'bg-amber-500/20 text-amber-300',
+                    pillClass: 'bg-amber-100 text-amber-800'
+                };
+            }
+            return {
+                label: 'Layak Jalan',
+                shortLabel: 'Layak',
+                checkedCount,
+                total,
+                textClass: 'text-emerald-600',
+                badgeClass: 'bg-emerald-500/20 text-emerald-300',
+                pillClass: 'bg-emerald-100 text-emerald-800'
+            };
+        }
+
         function setChecklistItem(itemId, value) {
             appState.checklist.items[itemId] = value;
             saveState();
@@ -2598,14 +2554,14 @@
 
         function markAllChecklistGood() {
             CHECKLIST_TEMPLATE.forEach(cat => {
-                cat.items.forEach(item => {
-                    appState.checklist.items[item.id] = 'ok';
+                cat.items.forEach(it => {
+                    appState.checklist.items[it.id] = 'ok';
                 });
             });
             saveState();
             renderChecklistModule();
             renderDashboard();
-            addLog('Seluruh 16 item ceklis layak jalan ditandai BAIK.', 'success');
+            addLog('Seluruh 16 item Ceklis Layak Jalan ditandai BAIK.', 'success');
             showToast('Semua item ceklis ditandai Baik!', 'success');
         }
 
@@ -2615,14 +2571,11 @@
         }
 
         function renderChecklistModule() {
-            const container = document.getElementById('checklist-categories-container');
-            if (!container) return;
-
-            const statusObj = evaluateInspectionStatus();
+            const insp = evaluateInspectionStatus();
             const badge = document.getElementById('inspection-overall-badge');
             if (badge) {
-                badge.textContent = `Status: ${statusObj.label}`;
-                badge.className = `px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold ${statusObj.badgeClass}`;
+                badge.textContent = `Status: ${insp.label} (${insp.checkedCount}/${insp.total})`;
+                badge.className = `px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold ${insp.pillClass}`;
             }
 
             const notesEl = document.getElementById('checklist-notes');
@@ -2630,26 +2583,36 @@
                 notesEl.value = appState.checklist.notes || '';
             }
 
+            const sigStatus = document.getElementById('signature-status-text');
+            if (sigStatus) {
+                sigStatus.textContent = appState.checklist.signature
+                    ? `Ditandatangani pukul ${appState.checklist.signedAt || '-'}`
+                    : 'Belum ditandatangani';
+            }
+
+            const container = document.getElementById('checklist-categories-container');
+            if (!container) return;
+
             container.innerHTML = CHECKLIST_TEMPLATE.map(cat => `
                 <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-3">
-                    <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2 border-b border-slate-100 pb-2.5">
+                    <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2 border-b border-slate-100 pb-2.5">
                         <i class="fa-solid ${cat.icon} ${cat.color}"></i>
                         <span>${escapeHtml(cat.category)}</span>
                     </h3>
                     <div class="space-y-2.5">
-                        ${cat.items.map(item => {
-                            const cur = appState.checklist.items[item.id] || '';
+                        ${cat.items.map(it => {
+                            const cur = appState.checklist.items[it.id] || '';
                             return `
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-1.5 border-b border-slate-50 last:border-0">
-                                    <span class="text-xs sm:text-sm text-slate-700 font-medium">${escapeHtml(item.label)}</span>
+                                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <span class="text-xs font-medium text-slate-800">${escapeHtml(it.label)}</span>
                                     <div class="flex items-center gap-1.5 shrink-0">
-                                        <button type="button" onclick="setChecklistItem('${item.id}', 'ok')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${cur === 'ok' ? 'bg-emerald-600 text-white shadow-2xs' : 'bg-slate-100 text-slate-600 hover:bg-emerald-50'}">
+                                        <button type="button" onclick="setChecklistItem('${it.id}', 'ok')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${cur === 'ok' ? 'bg-emerald-600 text-white shadow-2xs' : 'bg-white border border-slate-200 text-slate-600 hover:bg-emerald-50'}">
                                             Baik
                                         </button>
-                                        <button type="button" onclick="setChecklistItem('${item.id}', 'warn')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${cur === 'warn' ? 'bg-amber-500 text-white shadow-2xs' : 'bg-slate-100 text-slate-600 hover:bg-amber-50'}">
+                                        <button type="button" onclick="setChecklistItem('${it.id}', 'warn')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${cur === 'warn' ? 'bg-amber-500 text-white shadow-2xs' : 'bg-white border border-slate-200 text-slate-600 hover:bg-amber-50'}">
                                             Catatan
                                         </button>
-                                        <button type="button" onclick="setChecklistItem('${item.id}', 'bad')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${cur === 'bad' ? 'bg-rose-600 text-white shadow-2xs' : 'bg-slate-100 text-slate-600 hover:bg-rose-50'}">
+                                        <button type="button" onclick="setChecklistItem('${it.id}', 'bad')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${cur === 'bad' ? 'bg-rose-600 text-white shadow-2xs' : 'bg-white border border-slate-200 text-slate-600 hover:bg-rose-50'}">
                                             Rusak
                                         </button>
                                     </div>
@@ -2659,37 +2622,32 @@
                     </div>
                 </div>
             `).join('');
-
-            const sigStatus = document.getElementById('signature-status-text');
-            if (sigStatus) {
-                sigStatus.textContent = appState.checklist.signedAt
-                    ? `Ditandatangani pukul ${appState.checklist.signedAt}`
-                    : 'Belum ditandatangani';
-            }
         }
 
         let sigDrawing = false;
+        let hasSigned = false;
+
         function initSignatureCanvas() {
             const canvas = document.getElementById('signature-canvas');
             if (!canvas) return;
             const rect = canvas.getBoundingClientRect();
-            if (rect.width > 0) {
+            if (rect.width > 0 && (canvas.width !== Math.round(rect.width) || canvas.height !== Math.round(rect.height))) {
                 canvas.width = rect.width;
                 canvas.height = rect.height;
+                if (appState.checklist.signature) {
+                    const img = new Image();
+                    img.onload = () => {
+                        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                        document.getElementById('signature-placeholder')?.classList.add('hidden');
+                        hasSigned = true;
+                    };
+                    img.src = appState.checklist.signature;
+                }
             }
             const ctx = canvas.getContext('2d');
             ctx.lineWidth = 2.5;
             ctx.lineCap = 'round';
             ctx.strokeStyle = '#0f172a';
-
-            if (appState.checklist.signature) {
-                const img = new Image();
-                img.onload = () => {
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    document.getElementById('signature-placeholder')?.classList.add('hidden');
-                };
-                img.src = appState.checklist.signature;
-            }
 
             if (canvas.dataset.bound === 'true') return;
             canvas.dataset.bound = 'true';
@@ -2702,6 +2660,7 @@
 
             const start = (e) => {
                 sigDrawing = true;
+                hasSigned = true;
                 document.getElementById('signature-placeholder')?.classList.add('hidden');
                 const p = getPos(e);
                 ctx.beginPath();
@@ -2727,8 +2686,8 @@
         function clearSignaturePad() {
             const canvas = document.getElementById('signature-canvas');
             if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+            hasSigned = false;
             appState.checklist.signature = null;
             appState.checklist.signedAt = null;
             document.getElementById('signature-placeholder')?.classList.remove('hidden');
@@ -2738,83 +2697,91 @@
 
         function saveSignatureData() {
             const canvas = document.getElementById('signature-canvas');
-            if (!canvas) return;
+            if (!canvas || !hasSigned) {
+                showToast('Silakan goreskan tanda tangan driver terlebih dahulu.', 'warning');
+                return;
+            }
             appState.checklist.signature = canvas.toDataURL('image/png');
             appState.checklist.signedAt = new Date().toTimeString().slice(0, 5);
             saveState();
             renderChecklistModule();
-            renderDashboard();
-            addLog(`Ceklis layak jalan disimpan & ditandatangani (${appState.driver.name})`, 'success');
-            showToast('Ceklis layak jalan & tanda tangan digital tersimpan!', 'success');
+            addLog(`Ceklis Layak Jalan & TTD Driver (${appState.driver.name}) disimpan.`, 'success');
+            showToast('Ceklis Layak Jalan & Tanda Tangan Driver tersimpan!', 'success');
         }
 
         // =====================================================================
-        // PENCARIAN CEPAT OUTLET & KOMPRESI FOTO (MODUL 3 & 4)
+        // PENCARIAN CEPAT OUTLET & KOMPRESI FOTO (POD & RETURN)
         // =====================================================================
-        function getAllUniqueOutlets() {
-            const map = new Map();
+        function renderQuickOutletDropdown(prefix) {
+            const inp = document.getElementById(`${prefix}-outlet-search`);
+            const drop = document.getElementById(`${prefix}-outlet-dropdown`);
+            if (!inp || !drop) return;
+
+            const q = inp.value.trim().toLowerCase();
+            const combined = [];
+            const seen = new Set();
+
             appState.route.outlets.forEach(o => {
-                map.set(o.name.toLowerCase(), { name: o.name, address: o.address, source: 'Rute Hari Ini' });
-            });
-            appState.masterOutlets.forEach(o => {
-                if (!map.has(o.name.toLowerCase())) {
-                    map.set(o.name.toLowerCase(), { name: o.name, address: o.address, source: 'Master Outlet' });
+                const key = o.name.toLowerCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    combined.push({ name: o.name, address: o.address, tag: 'Rute Hari Ini' });
                 }
             });
-            return Array.from(map.values());
-        }
+            appState.masterOutlets.forEach(o => {
+                const key = o.name.toLowerCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    combined.push({ name: o.name, address: o.address, tag: 'Master Outlet' });
+                }
+            });
 
-        function renderQuickOutletDropdown(prefix) {
-            const input = document.getElementById(`${prefix}-outlet-search`);
-            const dropdown = document.getElementById(`${prefix}-outlet-dropdown`);
-            if (!input || !dropdown) return;
-
-            const q = input.value.trim().toLowerCase();
-            const items = getAllUniqueOutlets().filter(o =>
-                o.name.toLowerCase().includes(q) || o.address.toLowerCase().includes(q)
+            const filtered = combined.filter(item =>
+                item.name.toLowerCase().includes(q) || item.address.toLowerCase().includes(q)
             );
 
-            dropdown.classList.remove('hidden');
-            if (!items.length) {
-                dropdown.innerHTML = `<div class="p-3 text-xs text-slate-500">Outlet tidak ada di daftar. Nama yang diketik akan langsung dipakai.</div>`;
+            drop.classList.remove('hidden');
+            if (!filtered.length) {
+                drop.innerHTML = `<div class="p-3 text-xs text-slate-400 text-center">Outlet tidak ditemukan. Anda tetap bisa mengetik manual.</div>`;
                 return;
             }
 
-            dropdown.innerHTML = items.map(o => `
-                <button type="button" onclick="selectQuickOutlet('${prefix}', '${escapeHtml(o.name)}')" class="w-full p-2.5 text-left hover:bg-slate-50 flex items-center justify-between gap-2 transition">
+            drop.innerHTML = filtered.map(item => `
+                <button type="button" onclick="selectQuickOutlet('${prefix}', '${escapeHtml(item.name).replace(/'/g, "\\'")}')" class="w-full text-left p-2.5 hover:bg-slate-50 flex items-center justify-between gap-2 transition">
                     <div class="min-w-0">
-                        <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(o.name)}</p>
-                        <p class="text-[11px] text-slate-500 truncate">${escapeHtml(o.address)}</p>
+                        <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.name)}</p>
+                        <p class="text-[11px] text-slate-500 truncate">${escapeHtml(item.address)}</p>
                     </div>
-                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold shrink-0">${escapeHtml(o.source)}</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold shrink-0">${item.tag}</span>
                 </button>
             `).join('');
         }
 
-        function selectQuickOutlet(prefix, name) {
-            const input = document.getElementById(`${prefix}-outlet-search`);
-            const dropdown = document.getElementById(`${prefix}-outlet-dropdown`);
-            if (input) input.value = name;
-            if (dropdown) dropdown.classList.add('hidden');
+        function selectQuickOutlet(prefix, outletName) {
+            const inp = document.getElementById(`${prefix}-outlet-search`);
+            const drop = document.getElementById(`${prefix}-outlet-dropdown`);
+            if (inp) inp.value = outletName;
+            if (drop) drop.classList.add('hidden');
         }
 
         function clearQuickOutletSearch(prefix) {
-            const input = document.getElementById(`${prefix}-outlet-search`);
-            const dropdown = document.getElementById(`${prefix}-outlet-dropdown`);
-            if (input) input.value = '';
-            if (dropdown) dropdown.classList.add('hidden');
+            const inp = document.getElementById(`${prefix}-outlet-search`);
+            if (inp) {
+                inp.value = '';
+                inp.focus();
+                renderQuickOutletDropdown(prefix);
+            }
         }
 
         function previewCompressedImage(inputEl, prefix) {
             const file = inputEl.files?.[0];
             if (!file) return;
 
-            const origKB = Math.round(file.size / 1024);
             const reader = new FileReader();
             reader.onload = (ev) => {
                 const img = new Image();
                 img.onload = () => {
-                    const maxDim = 960;
+                    const maxDim = 900;
                     let w = img.width;
                     let h = img.height;
                     if (w > maxDim || h > maxDim) {
@@ -2829,11 +2796,9 @@
                     const canvas = document.createElement('canvas');
                     canvas.width = w;
                     canvas.height = h;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, w, h);
-
-                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.68);
-                    const compKB = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+                    const kbSize = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
 
                     if (prefix === 'pod') {
                         currentPodPhotoData = compressedDataUrl;
@@ -2844,11 +2809,10 @@
                     const previewImg = document.getElementById(`${prefix}-preview-img`);
                     const previewBox = document.getElementById(`${prefix}-preview-box`);
                     const badge = document.getElementById(`${prefix}-compress-badge`);
-
                     if (previewImg) previewImg.src = compressedDataUrl;
                     if (previewBox) previewBox.classList.remove('hidden');
                     if (badge) {
-                        badge.textContent = `Terkompresi: ${origKB}KB → ${compKB}KB`;
+                        badge.textContent = `Terkompresi (${kbSize} KB)`;
                         badge.classList.remove('hidden');
                     }
                 };
@@ -2858,9 +2822,11 @@
         }
 
         function clearPhotoInput(prefix) {
-            if (prefix === 'pod') currentPodPhotoData = null;
-            else currentReturnPhotoData = null;
-
+            if (prefix === 'pod') {
+                currentPodPhotoData = null;
+            } else {
+                currentReturnPhotoData = null;
+            }
             const cam = document.getElementById(`${prefix}-photo-camera`);
             const gal = document.getElementById(`${prefix}-photo-gallery`);
             if (cam) cam.value = '';
@@ -2870,8 +2836,73 @@
         }
 
         // =====================================================================
-        // MODUL 3: LAPORAN PENGIRIMAN (POD)
+        // MODUL 3: LAPORAN PENGIRIMAN (POD) & TTD PENERIMA
         // =====================================================================
+        let podSigDrawing = false;
+        let podHasSigned = false;
+
+        function initPodSignatureCanvas() {
+            const canvas = document.getElementById('pod-signature-canvas');
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width > 0 && (canvas.width !== Math.round(rect.width) || canvas.height !== Math.round(rect.height))) {
+                const prevData = podHasSigned ? canvas.toDataURL('image/png') : null;
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+                if (prevData) {
+                    const img = new Image();
+                    img.onload = () => canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    img.src = prevData;
+                }
+            }
+            const ctx = canvas.getContext('2d');
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#0f172a';
+
+            if (canvas.dataset.bound === 'true') return;
+            canvas.dataset.bound = 'true';
+
+            const getPos = (e) => {
+                const r = canvas.getBoundingClientRect();
+                const touch = e.touches ? e.touches[0] : e;
+                return { x: touch.clientX - r.left, y: touch.clientY - r.top };
+            };
+
+            const start = (e) => {
+                podSigDrawing = true;
+                podHasSigned = true;
+                document.getElementById('pod-signature-placeholder')?.classList.add('hidden');
+                const p = getPos(e);
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+            };
+            const move = (e) => {
+                if (!podSigDrawing) return;
+                if (e.cancelable) e.preventDefault();
+                const p = getPos(e);
+                ctx.lineTo(p.x, p.y);
+                ctx.stroke();
+            };
+            const end = () => { podSigDrawing = false; };
+
+            canvas.addEventListener('mousedown', start);
+            canvas.addEventListener('mousemove', move);
+            window.addEventListener('mouseup', end);
+            canvas.addEventListener('touchstart', start, { passive: false });
+            canvas.addEventListener('touchmove', move, { passive: false });
+            window.addEventListener('touchend', end);
+        }
+
+        function clearPodSignaturePad() {
+            const canvas = document.getElementById('pod-signature-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            podHasSigned = false;
+            document.getElementById('pod-signature-placeholder')?.classList.remove('hidden');
+        }
+
         function handlePodSubmit(e) {
             e.preventDefault();
             const outlet = document.getElementById('pod-outlet-search').value.trim();
@@ -2888,6 +2919,13 @@
                 showToast('Silakan ambil atau pilih foto bukti pengiriman terlebih dahulu!', 'warning');
                 return;
             }
+            if (!podHasSigned) {
+                showToast('Silakan minta tanda tangan digital penerima barang terlebih dahulu!', 'warning');
+                return;
+            }
+
+            const sigCanvas = document.getElementById('pod-signature-canvas');
+            const receiverSignature = sigCanvas ? sigCanvas.toDataURL('image/png') : null;
 
             const newPod = {
                 id: 'pod-' + Date.now(),
@@ -2897,6 +2935,7 @@
                 status,
                 notes,
                 photo: currentPodPhotoData,
+                receiverSignature,
                 time: new Date().toTimeString().slice(0, 5)
             };
 
@@ -2908,10 +2947,11 @@
 
             e.target.reset();
             clearPhotoInput('pod');
+            clearPodSignaturePad();
             saveState();
             updateAllUI();
             addLog(`Laporan POD ${sj} terkirim ke ${outlet} (Penerima: ${receiver})`, 'success');
-            showToast('Laporan pengiriman & foto POD berhasil disimpan!', 'success');
+            showToast('Laporan pengiriman, foto & TTD penerima berhasil disimpan!', 'success');
         }
 
         function deletePodRecord(id) {
@@ -2944,6 +2984,12 @@
                             <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(p.outlet)}</h4>
                             <p class="text-xs text-indigo-700 font-semibold mt-0.5">SJ: ${escapeHtml(p.sj)} • Penerima: ${escapeHtml(p.receiver)}</p>
                             ${p.notes ? `<p class="text-xs text-slate-500 mt-1">${escapeHtml(p.notes)}</p>` : ''}
+                            ${p.receiverSignature ? `
+                                <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-semibold text-slate-500"><i class="fa-solid fa-signature text-indigo-600 mr-1"></i>TTD Penerima:</span>
+                                    <img src="${p.receiverSignature}" onclick="openImageModal('${p.receiverSignature}', 'TTD Penerima: ${escapeHtml(p.receiver)} (${escapeHtml(p.outlet)})')" alt="TTD Penerima" class="h-10 bg-slate-50 border border-slate-200 rounded-lg px-2 py-0.5 object-contain cursor-pointer">
+                                </div>
+                            ` : ''}
                         </div>
                         <div class="flex justify-end pt-2 border-t border-slate-100">
                             <button type="button" onclick="deletePodRecord('${escapeHtml(p.id)}')" class="text-xs font-semibold text-rose-600 hover:underline">
@@ -2984,6 +3030,7 @@
             const outlet = document.getElementById('return-outlet-search').value.trim();
             const docNo = document.getElementById('return-doc-no').value.trim() || ('RTR-' + String(appState.returns.length + 1).padStart(3, '0'));
             const reason = document.getElementById('return-reason').value;
+            const notes = document.getElementById('return-notes')?.value.trim() || '';
 
             const rows = document.querySelectorAll('.return-item-row');
             const items = [];
@@ -3004,6 +3051,7 @@
                 outlet,
                 docNo,
                 reason,
+                notes,
                 items,
                 photo: currentReturnPhotoData || null,
                 time: new Date().toTimeString().slice(0, 5)
@@ -3049,6 +3097,7 @@
                             <span class="text-[11px] text-slate-400 font-mono">• ${escapeHtml(r.time)}</span>
                         </div>
                         <p class="text-xs font-semibold text-amber-700">Alasan: ${escapeHtml(r.reason)}</p>
+                        ${r.notes ? `<p class="text-xs text-slate-500"><i class="fa-solid fa-note-sticky text-rose-400 mr-1"></i>Catatan: ${escapeHtml(r.notes)}</p>` : ''}
                         <ul class="text-xs text-slate-600 list-disc list-inside space-y-0.5 pt-1">
                             ${r.items.map(it => `<li>${escapeHtml(it.name)} — <strong>${it.qty} ${escapeHtml(it.unit)}</strong></li>`).join('')}
                         </ul>
@@ -3549,6 +3598,31 @@
                         </table>
                         ${rep.checklistNotes ? `<p style="font-size:11px;"><strong>Catatan Armada:</strong> ${escapeHtml(rep.checklistNotes)}</p>` : ''}
                         ${rep.signature ? `<div style="margin-top:8px;"><p style="font-size:11px; margin-bottom:4px;"><strong>Tanda Tangan Driver:</strong></p><img src="${rep.signature}" style="height:64px; border:1px solid #cbd5e1; padding:4px;"></div>` : ''}
+                        ${(rep.pods && rep.pods.length) ? `
+                            <h4 style="margin:14px 0 6px 0; font-size:13px;">Laporan Pengiriman (POD) &amp; Tanda Tangan Penerima</h4>
+                            <table style="width:100%; border-collapse:collapse; font-size:11px; margin-bottom:12px;">
+                                <thead>
+                                    <tr style="background:#f1f5f9;">
+                                        <th style="border:1px solid #cbd5e1; padding:5px; text-align:left;">Outlet</th>
+                                        <th style="border:1px solid #cbd5e1; padding:5px; text-align:left;">No. SJ</th>
+                                        <th style="border:1px solid #cbd5e1; padding:5px; text-align:left;">Penerima</th>
+                                        <th style="border:1px solid #cbd5e1; padding:5px; text-align:left;">Status</th>
+                                        <th style="border:1px solid #cbd5e1; padding:5px; text-align:left;">TTD Penerima</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${rep.pods.map(p => `
+                                        <tr>
+                                            <td>${escapeHtml(p.outlet)}</td>
+                                            <td>${escapeHtml(p.sj)}</td>
+                                            <td>${escapeHtml(p.receiver)}</td>
+                                            <td>${escapeHtml(p.status)}</td>
+                                            <td>${p.receiverSignature ? `<img src="${p.receiverSignature}" style="height:36px;">` : '-'}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        ` : ''}
                     </div>
                 `;
             }).join('');
