@@ -35,7 +35,7 @@
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- Modal Login Driver / Admin -->
-    <div id="login-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div id="login-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in my-auto">
             <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
                 <div class="flex items-center gap-3">
@@ -117,13 +117,11 @@
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Armada</label>
                         <input type="text" id="login-vehicle-type" list="vehicle-type-suggestions" readonly placeholder="Otomatis" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-700 text-sm">
                         <datalist id="vehicle-type-suggestions">
-                            <option value="Colt Diesel Engkel (CDE)">
-                            <option value="Colt Diesel Double (CDD)">
-                            <option value="Mitsubishi L300 Box">
+                            <option value="Daihatsu BOX">
+                            <option value="Traga Frozen">
+                            <option value="L300 Box Frozen">
                             <option value="Grand Max Blind Van / Box">
-                            <option value="Fuso / Wingbox">
-                            <option value="Tronton / Trailer">
-                        </datalist>
+                            </datalist>
                     </div>
                 </div>
 
@@ -132,7 +130,7 @@
                         <label for="login-pin" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                             <i class="fa-solid fa-key text-blue-600"></i> Masukkan PIN Login *
                         </label>
-                        <span id="login-pin-hint" class="text-[10px] font-semibold text-slate-400">Wajib sesuai PIN terdaftar</span>
+                        <span id="login-pin-hint" class="text-[10px] font-semibold text-slate-400">Default Driver: 1234 • Admin: 9999</span>
                     </div>
                     <input type="password" id="login-pin" required maxlength="6" inputmode="numeric" placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-base font-mono tracking-widest text-center font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <p id="login-pin-error" class="hidden text-xs font-bold text-rose-600 text-center pt-1">
@@ -148,7 +146,7 @@
     </div>
 
     <!-- Modal Pratinjau Gambar Penuh -->
-    <div id="image-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeImageModal()">
+    <div id="image-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeImageModal()">
         <div class="relative max-w-2xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200">
                 <h3 id="image-modal-title" class="font-bold text-sm text-slate-800">Pratinjau Foto</h3>
@@ -163,7 +161,7 @@
     </div>
 
     <!-- Modal Konfirmasi Custom -->
-    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 fade-in">
             <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
@@ -182,14 +180,13 @@
     </div>
 
     <!-- Backdrop Sidebar Mobile -->
-    <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 z-30 bg-slate-950/60 backdrop-blur-xs hidden lg:hidden no-print"></div>
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 z-30 bg-slate-950/60 backdrop-blur-sm hidden lg:hidden no-print"></div>
 
     <!-- Shell Utama Aplikasi dengan Sidebar Kiri -->
     <div class="min-h-screen flex flex-col lg:flex-row">
 
         <!-- SIDEBAR NAVIGASI KIRI -->
         <aside id="left-sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-slate-900 text-white flex flex-col border-r border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out no-print">
-            <!-- Logo Brand -->
             <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="bg-blue-600 p-2.5 rounded-xl shadow-md shadow-blue-600/25 shrink-0">
@@ -308,8 +305,7 @@
 
         <!-- AREA KONTEN KANAN -->
         <div class="flex-1 lg:pl-72 flex flex-col min-w-0">
-            <!-- Top Bar Mobile & Status Cepat -->
-            <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-xs border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 no-print">
+            <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-sm border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 no-print">
                 <div class="flex items-center gap-3">
                     <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
                         <i class="fa-solid fa-bars text-base"></i>
@@ -329,12 +325,9 @@
 
             <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-                <!-- ========================================================= -->
-                <!-- TAB 0: DASHBOARD UTAMA                                    -->
-                <!-- ========================================================= -->
+                <!-- TAB 0: DASHBOARD UTAMA -->
                 <section id="view-dashboard" class="tab-view space-y-6 fade-in">
-                    <!-- Banner Kru & Armada -->
-                    <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200">
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div class="flex items-start sm:items-center gap-4">
                                 <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl font-bold shrink-0 border border-blue-100">
@@ -355,7 +348,7 @@
                                 <button id="dash-manage-crew-btn" onclick="toggleDriverEdit()" class="hidden px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
                                     <i class="fa-solid fa-truck-moving text-blue-600"></i> Kelola Kru &amp; Armada (Admin)
                                 </button>
-                                <button onclick="exportFullPDFReport()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-xs">
+                                <button onclick="exportFullPDFReport()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-sm">
                                     <i class="fa-solid fa-file-pdf"></i> Export PDF
                                 </button>
                             </div>
@@ -409,7 +402,7 @@
 
                     <!-- KPI Cards Grid -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div onclick="switchTab('rute')" class="cursor-pointer bg-white rounded-2xl p-5 shadow-xs border border-slate-200 hover:border-blue-400 transition group">
+                        <div onclick="switchTab('rute')" class="cursor-pointer bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:border-blue-400 transition group">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">1. Rute &amp; GPS KM</span>
                                 <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
@@ -425,7 +418,7 @@
                             </div>
                         </div>
 
-                        <div onclick="switchTab('ceklis')" class="cursor-pointer bg-white rounded-2xl p-5 shadow-xs border border-slate-200 hover:border-emerald-400 transition group">
+                        <div onclick="switchTab('ceklis')" class="cursor-pointer bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:border-emerald-400 transition group">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">2. Ceklis Layak Jalan</span>
                                 <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
@@ -441,7 +434,7 @@
                             </div>
                         </div>
 
-                        <div onclick="switchTab('pengiriman')" class="cursor-pointer bg-white rounded-2xl p-5 shadow-xs border border-slate-200 hover:border-indigo-400 transition group">
+                        <div onclick="switchTab('pengiriman')" class="cursor-pointer bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:border-indigo-400 transition group">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">3. Laporan Pengiriman</span>
                                 <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition">
@@ -457,7 +450,7 @@
                             </div>
                         </div>
 
-                        <div onclick="switchTab('return')" class="cursor-pointer bg-white rounded-2xl p-5 shadow-xs border border-slate-200 hover:border-rose-400 transition group">
+                        <div onclick="switchTab('return')" class="cursor-pointer bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:border-rose-400 transition group">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">4. Return Outlet</span>
                                 <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white transition">
@@ -476,13 +469,13 @@
 
                     <!-- Akses Cepat & Log Aktivitas -->
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-4">
+                        <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
                             <div class="flex items-center justify-between">
                                 <div>
                                     <h3 class="font-bold text-slate-900 text-base">Alur Kerja Operasional Driver</h3>
                                     <p class="text-xs text-slate-500">Klik kartu menu untuk mengisi laporan lapangan</p>
                                 </div>
-                                <button onclick="archiveCurrentSessionToReport()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
+                                <button onclick="archiveCurrentSessionToReport()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm">
                                     <i class="fa-solid fa-box-archive mr-1"></i> Simpan ke Arsip Report
                                 </button>
                             </div>
@@ -522,7 +515,7 @@
                             </div>
                         </div>
 
-                        <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 flex flex-col">
+                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col">
                             <h3 class="font-bold text-slate-900 text-base mb-1">Log Aktivitas Terbaru</h3>
                             <p class="text-xs text-slate-500 mb-3">Rekaman otomatis setiap tindakan driver/kenek</p>
                             <div id="activity-log-list" class="space-y-2.5 overflow-y-auto max-h-64 pr-1 flex-1"></div>
@@ -530,9 +523,7 @@
                     </div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- TAB 1: RUTE & GPS KM AWAL - AKHIR                         -->
-                <!-- ========================================================= -->
+                <!-- TAB 1: RUTE & GPS KM AWAL - AKHIR -->
                 <section id="view-rute" class="tab-view hidden space-y-6 fade-in">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
@@ -545,7 +536,7 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-4">
+                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
                             <div class="flex items-center justify-between">
                                 <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">KEBERANGKATAN (POOL)</span>
                                 <button onclick="captureTripGPS('awal')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
@@ -561,7 +552,7 @@
                             </div>
                         </div>
 
-                        <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-4">
+                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
                             <div class="flex items-center justify-between">
                                 <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold">KEPULANGAN (SELESAI RUTE)</span>
                                 <button onclick="captureTripGPS('akhir')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
@@ -578,7 +569,7 @@
                         </div>
                     </div>
 
-                    <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-4">
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
                                 <h3 class="font-bold text-slate-900 text-base">Daftar Outlet Tujuan Pengiriman</h3>
@@ -590,7 +581,7 @@
                         </div>
 
                         <form id="add-outlet-form" onsubmit="handleAddOutlet(event)" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
-                            <div class="bg-white p-3.5 rounded-xl border border-blue-200 shadow-2xs space-y-2.5">
+                            <div class="bg-white p-3.5 rounded-xl border border-blue-200 shadow-sm space-y-2.5">
                                 <div class="flex items-center justify-between">
                                     <label class="text-xs font-bold text-blue-900 flex items-center gap-1.5">
                                         <i class="fa-solid fa-magnifying-glass text-blue-600"></i>
@@ -629,7 +620,7 @@
                                 </label>
                                 <div class="flex gap-2">
                                     <button type="button" onclick="toggleAddOutletForm()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50">Batal</button>
-                                    <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs">Simpan ke Rute</button>
+                                    <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm">Simpan ke Rute</button>
                                 </div>
                             </div>
                         </form>
@@ -638,11 +629,9 @@
                     </div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- TAB 2: CEKLIS LAYAK JALAN (P2H)                           -->
-                <!-- ========================================================= -->
+                <!-- TAB 2: CEKLIS LAYAK JALAN (P2H) -->
                 <section id="view-ceklis" class="tab-view hidden space-y-6 fade-in">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                         <div>
                             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">2. Ceklis Layak Jalan Kendaraan (P2H)</h2>
                             <p class="text-xs sm:text-sm text-slate-500">Periksa seluruh komponen keselamatan armada sebelum meninggalkan pool.</p>
@@ -659,7 +648,7 @@
 
                     <div id="checklist-categories-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
 
-                    <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 grid grid-cols-1 lg:grid-cols-2 gap-6">
                         <div class="space-y-3">
                             <h3 class="font-bold text-slate-900 text-base">Catatan Temuan / Kerusakan Armada</h3>
                             <p class="text-xs text-slate-500">Tuliskan detail jika ada item berstatus "Perlu Perhatian" atau "Rusak".</p>
@@ -692,9 +681,7 @@
                     </div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- TAB 3: LAPORAN PENGIRIMAN DENGAN FOTO (POD)               -->
-                <!-- ========================================================= -->
+                <!-- TAB 3: LAPORAN PENGIRIMAN DENGAN FOTO (POD) -->
                 <section id="view-pengiriman" class="tab-view hidden space-y-6 fade-in">
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">3. Laporan Pengiriman dengan Foto (POD)</h2>
@@ -702,7 +689,7 @@
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <form onsubmit="handlePodSubmit(event)" class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-4 self-start">
+                        <form onsubmit="handlePodSubmit(event)" class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4 self-start">
                             <h3 class="font-bold text-slate-900 text-base border-b border-slate-100 pb-3">Input Bukti Pengiriman Baru</h3>
 
                             <div class="relative">
@@ -771,7 +758,6 @@
                                 <input type="text" id="pod-notes" placeholder="Contoh: Barang diterima di gudang belakang" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                             </div>
 
-                            <!-- Tanda Tangan Digital Penerima Barang -->
                             <div class="space-y-1.5">
                                 <div class="flex items-center justify-between">
                                     <label class="block text-xs font-semibold text-slate-700">Tanda Tangan Digital Penerima Barang *</label>
@@ -787,7 +773,7 @@
                                 </div>
                             </div>
 
-                            <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-xs transition flex items-center justify-center gap-2">
+                            <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-cloud-arrow-up"></i> Simpan Laporan Pengiriman
                             </button>
                         </form>
@@ -802,9 +788,7 @@
                     </div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- TAB 4: RETURN OUTLET                                      -->
-                <!-- ========================================================= -->
+                <!-- TAB 4: RETURN OUTLET -->
                 <section id="view-return" class="tab-view hidden space-y-6 fade-in">
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">4. Return Outlet (Pengembalian Barang)</h2>
@@ -812,7 +796,7 @@
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <form onsubmit="handleReturnSubmit(event)" class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-4 self-start">
+                        <form onsubmit="handleReturnSubmit(event)" class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4 self-start">
                             <h3 class="font-bold text-slate-900 text-base border-b border-slate-100 pb-3">Form Input Retur Barang</h3>
 
                             <div class="relative">
@@ -887,7 +871,7 @@
                                 <input type="text" id="return-notes" placeholder="Contoh: Kardus penyok saat tiba / disetujui kepala toko" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
                             </div>
 
-                            <button type="submit" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-xs transition flex items-center justify-center gap-2">
+                            <button type="submit" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-floppy-disk"></i> Simpan Data Return Outlet
                             </button>
                         </form>
@@ -902,11 +886,9 @@
                     </div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- TAB 5: REPORT & REKAP (FILTER TANGGAL, DRIVER & PDF)      -->
-                <!-- ========================================================= -->
+                <!-- TAB 5: REPORT & REKAP (FILTER TANGGAL, DRIVER & PDF) -->
                 <section id="view-report" class="tab-view hidden space-y-6 fade-in">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                         <div>
                             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">5. Report &amp; Rekapitulasi Operasional</h2>
                             <p class="text-xs sm:text-sm text-slate-500">Filter riwayat pengecekan armada, rute GPS, POD, dan retur berdasarkan tanggal &amp; nama driver lalu cetak ke PDF.</p>
@@ -915,13 +897,13 @@
                             <button onclick="archiveCurrentSessionToReport()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
                                 <i class="fa-solid fa-floppy-disk text-blue-600"></i> Simpan Shift Aktif ke Arsip
                             </button>
-                            <button onclick="exportFilteredReportPDF()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-xs transition flex items-center gap-1.5">
+                            <button onclick="exportFilteredReportPDF()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
                                 <i class="fa-solid fa-file-pdf"></i> Export PDF Hasil Filter
                             </button>
                         </div>
                     </div>
 
-                    <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-4">
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
                         <div class="flex items-center justify-between">
                             <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
                                 <i class="fa-solid fa-filter text-blue-600"></i> Filter Pengecekan Laporan
@@ -978,7 +960,7 @@
                         </div>
                     </div>
 
-                    <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
                             <h3 class="font-bold text-slate-900 text-base">Daftar Hasil Pengecekan &amp; Laporan</h3>
                             <span id="report-table-count" class="text-xs font-semibold text-slate-500">0 Data</span>
@@ -1002,11 +984,9 @@
                     </div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- TAB 6: MASTER DATA OUTLET & ALAMAT                        -->
-                <!-- ========================================================= -->
+                <!-- TAB 6: MASTER DATA OUTLET & ALAMAT -->
                 <section id="view-master_outlet" class="tab-view hidden space-y-6 fade-in">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                         <div>
                             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">6. Master Data Outlet &amp; Alamat</h2>
                             <p class="text-xs sm:text-sm text-slate-500">Kelola direktori outlet dan alamat lengkap untuk mempercepat pemilihan rute, laporan pengiriman, dan retur.</p>
@@ -1017,7 +997,7 @@
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <form id="master-outlet-form" onsubmit="handleSaveMasterOutlet(event)" class="lg:col-span-4 bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-4 self-start">
+                        <form id="master-outlet-form" onsubmit="handleSaveMasterOutlet(event)" class="lg:col-span-4 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4 self-start">
                             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                                 <h3 id="master-outlet-form-title" class="font-bold text-slate-900 text-base">Tambah Outlet Baru</h3>
                                 <button type="button" id="master-outlet-cancel-edit" onclick="resetMasterOutletForm()" class="hidden text-xs font-semibold text-rose-600 hover:underline">
@@ -1042,12 +1022,12 @@
                                 <input type="text" id="mo-note" placeholder="Contoh: Bongkar di pintu samping • 15 Koli" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
                             </div>
 
-                            <button type="submit" id="master-outlet-submit-btn" class="w-full py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold shadow-xs transition flex items-center justify-center gap-2">
+                            <button type="submit" id="master-outlet-submit-btn" class="w-full py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-plus-circle"></i> Simpan Master Outlet
                             </button>
                         </form>
 
-                        <div class="lg:col-span-8 bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-4">
+                        <div class="lg:col-span-8 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <h3 class="font-bold text-slate-900 text-base">Direktori Outlet &amp; Alamat</h3>
                                 <div class="relative sm:w-72">
@@ -1061,24 +1041,22 @@
                     </div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- TAB 7: USER LOGIN & MANAJEMEN AKUN KRU                    -->
-                <!-- ========================================================= -->
+                <!-- TAB 7: USER LOGIN & MANAJEMEN AKUN KRU -->
                 <section id="view-user_login" class="tab-view hidden space-y-6 fade-in">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                         <div>
                             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">7. User Login &amp; Manajemen Akun Kru</h2>
                             <p class="text-xs sm:text-sm text-slate-500">Kelola sesi login Driver atau Admin, ganti pergantian shift kru, dan lihat status akun aktif.</p>
                         </div>
-                        <button onclick="logoutCurrentUser()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-xs transition flex items-center gap-1.5 self-start sm:self-auto">
+                        <button onclick="logoutCurrentUser()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5 self-start sm:self-auto">
                             <i class="fa-solid fa-right-from-bracket"></i> Logout Sesi Aktif
                         </button>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-4 self-start">
+                        <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4 self-start">
                             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                                <h3 class="font-bold text-slate-900 text-base">Buat / Kelola Armada &amp; PIN Driver (Admin)</h3>
+                                <h3 class="font-bold text-slate-900 text-base">Buat / Kelola Armada &amp; PIN Driver</h3>
                                 <button type="button" onclick="manualSyncCloudNow()" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center gap-1 transition">
                                     <i class="fa-solid fa-cloud-arrow-up"></i> Sinkron Cloud
                                 </button>
@@ -1138,7 +1116,7 @@
                         </div>
 
                         <div class="lg:col-span-7 space-y-4">
-                            <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200">
+                            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
                                 <h3 class="font-bold text-slate-900 text-base mb-3">Status Sesi Login Aktif</h3>
                                 <div class="p-4 rounded-xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                     <div>
@@ -1158,7 +1136,7 @@
                                 </div>
                             </div>
 
-                            <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-3">
+                            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
                                 <h3 class="font-bold text-slate-900 text-base">Daftar Armada &amp; PIN Driver Terdaftar</h3>
                                 <p class="text-xs text-slate-500">Daftar armada beserta PIN login yang telah dibuat oleh Admin</p>
                                 <div id="quick-login-accounts-list" class="space-y-2.5"></div>
@@ -1173,7 +1151,7 @@
 
     <script>
         // =====================================================================
-        // KONFIGURASI SUPABASE (GANTI DENGAN PROJECT URL & ANON KEY ANDA)
+        // KONFIGURASI SUPABASE (OPSIONAL — TETAP BERJALAN PENUH TANPA SUPABASE)
         // =====================================================================
         const SUPABASE_URL = 'https://fguczxkmpikhpsoukegs.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_8cmAGBH6QvSW_PAasy7h_A_ty6w4iDN';
@@ -1183,6 +1161,7 @@
         let pendingConfirmCallback = null;
         let currentPodPhotos = [];
         let currentReturnPhotos = [];
+        let memoryFallbackStore = null;
 
         function escapeHtml(str) {
             return String(str ?? '')
@@ -1211,8 +1190,19 @@
                     { id: 'ban_belakang', label: 'Kondisi & Tekanan Ban Belakang + Ban Serep' }
                 ]
             },
-            {               
-                category: 'B. Lampu, Kaca & Visibilitas',
+            {
+                category: 'B. Mesin, Cairan & Kelistrikan',
+                icon: 'fa-car-battery',
+                color: 'text-amber-600',
+                items: [
+                    { id: 'oli_mesin', label: 'Level Oli Mesin & Tidak Ada Kebocoran' },
+                    { id: 'air_radiator', label: 'Air Radiator / Coolant & Selang' },
+                    { id: 'minyak_rem', label: 'Level Minyak Rem & Power Steering' },
+                    { id: 'aki_klakson', label: 'Kondisi Aki, Starter & Klakson' }
+                ]
+            },
+            {
+                category: 'C. Lampu, Kaca & Visibilitas',
                 icon: 'fa-lightbulb',
                 color: 'text-blue-600',
                 items: [
@@ -1223,7 +1213,7 @@
                 ]
             },
             {
-              category: 'C. Box Kargo, Dokumen & Safety',
+                category: 'D. Box Kargo, Dokumen & Safety',
                 icon: 'fa-shield-halved',
                 color: 'text-emerald-600',
                 items: [
@@ -1232,17 +1222,6 @@
                     { id: 'dokumen_kendaraan', label: 'STNK, Buku KIR & Kartu Uji Emisi Berlaku' },
                     { id: 'sim_driver', label: 'SIM Driver Aktif & Sesuai Golongan' }
                 ]
-            }
-        ];  
-                category: 'D. Kebersihan',
-                icon: 'fa-car-battery',
-                color: 'text-amber-600',
-                items: [
-                    { id: 'Area Bawah Pallet' },
-                    { id: 'Area Box Dalam' },
-                    { id: 'Body Area Luar' },
-                    { id: 'Tidak Ada Kontaminasi dari Benda Haram atau Najis' }
-                                ]
             }
         ];
 
@@ -1326,7 +1305,7 @@
 
         function loadState() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
+                const raw = localStorage.getItem(STORAGE_KEY) || memoryFallbackStore;
                 if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
                 const parsed = JSON.parse(raw);
                 return {
@@ -1343,10 +1322,12 @@
         }
 
         function saveState(skipCloud = false) {
+            const serialized = JSON.stringify(appState);
+            memoryFallbackStore = serialized;
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                localStorage.setItem(STORAGE_KEY, serialized);
             } catch (e) {
-                showToast('Penyimpanan browser penuh. Hapus beberapa foto lama atau sinkron ke Supabase.', 'warning');
+                // Safe fallback for sandboxed iframe (e.g. Canva)
             }
             if (!skipCloud && supabaseClient) {
                 pushToSupabase(false);
@@ -1438,15 +1419,9 @@
             const driverEditBox = document.getElementById('driver-edit-box');
             const isAdmin = isAdminRole();
 
-            if (adminGroup) {
-                adminGroup.classList.toggle('hidden', !isAdmin);
-            }
-            if (manageCrewBtn) {
-                manageCrewBtn.classList.toggle('hidden', !isAdmin);
-            }
-            if (!isAdmin && driverEditBox) {
-                driverEditBox.classList.add('hidden');
-            }
+            if (adminGroup) adminGroup.classList.toggle('hidden', !isAdmin);
+            if (manageCrewBtn) manageCrewBtn.classList.toggle('hidden', !isAdmin);
+            if (!isAdmin && driverEditBox) driverEditBox.classList.add('hidden');
         }
 
         const TAB_TITLES = {
@@ -1582,12 +1557,14 @@
                 adminBox?.classList.remove('hidden');
                 if (adminInput) adminInput.required = true;
                 if (delBtn) delBtn.classList.remove('hidden');
-                if (pinHint) pinHint.textContent = 'Masukkan PIN Master Admin';
+                if (pinHint) pinHint.textContent = 'PIN Admin Default: 9999';
             } else {
                 adminBox?.classList.add('hidden');
                 if (adminInput) adminInput.required = false;
                 if (delBtn) delBtn.classList.add('hidden');
-                if (pinHint) pinHint.textContent = 'Masukkan PIN Driver terdaftar';
+                const selId = document.getElementById('login-fleet-select')?.value;
+                const found = appState.masterFleets.find(f => f.id === selId);
+                if (pinHint) pinHint.textContent = `PIN Driver Default: ${found?.pin || '1234'}`;
             }
             document.getElementById('login-pin-error')?.classList.add('hidden');
         }
@@ -1599,6 +1576,11 @@
             document.getElementById('login-kenek-name').value = found.kenekName || '';
             document.getElementById('login-plate').value = found.plate || '';
             document.getElementById('login-vehicle-type').value = found.vehicleType || '';
+            const selectedRole = document.querySelector('input[name="login-role"]:checked')?.value || 'Driver';
+            const pinHint = document.getElementById('login-pin-hint');
+            if (pinHint && selectedRole !== 'Admin') {
+                pinHint.textContent = `PIN Driver Default: ${found.pin || '1234'}`;
+            }
             document.getElementById('login-pin-error')?.classList.add('hidden');
         }
 
@@ -2277,7 +2259,7 @@
 
             if (!container) return;
             container.innerHTML = CHECKLIST_TEMPLATE.map(cat => `
-                <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-3">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
                     <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2 border-b border-slate-100 pb-2.5">
                         <i class="fa-solid ${cat.icon} ${cat.color}"></i>
                         <span>${escapeHtml(cat.category)}</span>
@@ -2673,7 +2655,7 @@
             list.innerHTML = appState.pods.map(p => {
                 const allPhotos = (Array.isArray(p.photos) && p.photos.length) ? p.photos : (p.photo ? [p.photo] : []);
                 return `
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-xs border border-slate-200 flex flex-col">
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 flex flex-col">
                         ${allPhotos.length ? `
                             <div class="bg-slate-100 border-b border-slate-200">
                                 <img src="${allPhotos[0]}" onclick="openImageModal('${allPhotos[0]}', 'POD: ${escapeHtml(p.outlet)} (${escapeHtml(p.sj)})')" class="w-full h-auto object-contain cursor-pointer">
@@ -2806,7 +2788,7 @@
             list.innerHTML = appState.returns.map(r => {
                 const allPhotos = (Array.isArray(r.photos) && r.photos.length) ? r.photos : (r.photo ? [r.photo] : []);
                 return `
-                    <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 flex flex-col sm:flex-row justify-between gap-4">
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row justify-between gap-4">
                         <div class="space-y-1.5 flex-1">
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[11px] font-bold">${escapeHtml(r.docNo)}</span>
@@ -3078,7 +3060,6 @@
             const key = (SUPABASE_ANON_KEY || '').trim();
             if (!url || !key || url.includes('YOUR_PROJECT_ID') || key.includes('YOUR_SUPABASE_ANON_PUBLIC_KEY') || !window.supabase) {
                 supabaseClient = null;
-                console.warn('Supabase belum dikonfigurasi: isi SUPABASE_URL dan SUPABASE_ANON_KEY di dalam file HTML.');
                 return;
             }
             try {
@@ -3091,7 +3072,7 @@
 
         async function manualSyncCloudNow() {
             if (!supabaseClient) {
-                showToast('Konfigurasi SUPABASE_URL & SUPABASE_ANON_KEY di file HTML belum diisi!', 'error');
+                showToast('Mode Lokal aktif (Supabase belum diisi di kode). Data tersimpan di browser.', 'info');
                 return;
             }
             await pushToSupabase(true);
@@ -3362,7 +3343,7 @@
             a.download = `CheckDriver_${snap.plate.replace(/\s+/g, '')}_${snap.date}.csv`;
             a.click();
             URL.revokeObjectURL(url);
-            showToast('File CSV lengkap (termasuk Ceklis Layak Jalan) berhasil diunduh.', 'success');
+            showToast('File CSV lengkap berhasil diunduh.', 'success');
         }
 
         function exportFullPDFReport() {
@@ -3385,12 +3366,6 @@
         }
 
         function openPrintReportWindow(reports, docTitle) {
-            const win = window.open('', '_blank');
-            if (!win) {
-                showToast('Popup diblokir browser. Izinkan popup untuk mencetak PDF.', 'warning');
-                return;
-            }
-
             const sectionsHtml = reports.map(rep => {
                 const checklistRows = CHECKLIST_TEMPLATE.flatMap(cat =>
                     cat.items.map(it => {
@@ -3479,23 +3454,29 @@
                 `;
             }).join('');
 
-            win.document.write(`
-                <!DOCTYPE html>
-                <html>
-                <head>
-                    <title>${escapeHtml(docTitle)}</title>
-                    <style>
-                        body { font-family: Arial, sans-serif; padding: 20px; color: #0f172a; }
-                        td, th { border: 1px solid #cbd5e1; padding: 5px 8px; }
-                    </style>
-                </head>
-                <body>
-                    ${sectionsHtml}
-                    <script>window.onload = function() { window.print(); };<\/script>
-                </body>
-                </html>
-            `);
-            win.document.close();
+            const win = window.open('', '_blank');
+            if (win) {
+                win.document.write(`
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <title>${escapeHtml(docTitle)}</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; padding: 20px; color: #0f172a; }
+                            td, th { border: 1px solid #cbd5e1; padding: 5px 8px; }
+                        </style>
+                    </head>
+                    <body>
+                        ${sectionsHtml}
+                        <script>window.onload = function() { window.print(); };<\/script>
+                    </body>
+                    </html>
+                `);
+                win.document.close();
+            } else {
+                // Fallback jika dijalankan di iframe Canva yang memblokir window.open
+                window.print();
+            }
         }
 
         // =====================================================================
