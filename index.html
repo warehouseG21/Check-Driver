@@ -117,11 +117,13 @@
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Armada</label>
                         <input type="text" id="login-vehicle-type" list="vehicle-type-suggestions" readonly placeholder="Otomatis" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-700 text-sm">
                         <datalist id="vehicle-type-suggestions">
-                            <option value="Daihatsu BOX">
-                            <option value="Traga Frozen">
-                            <option value="L300 Box Frozen">
+                            <option value="Colt Diesel Engkel (CDE)">
+                            <option value="Colt Diesel Double (CDD)">
+                            <option value="Mitsubishi L300 Box">
                             <option value="Grand Max Blind Van / Box">
-                            </datalist>
+                            <option value="Fuso / Wingbox">
+                            <option value="Tronton / Trailer">
+                        </datalist>
                     </div>
                 </div>
 
@@ -819,10 +821,10 @@
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-700 mb-1">Alasan Utama Retur *</label>
                                     <select id="return-reason" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-rose-500">
-                                        <option value="Rusak">Rusak</option>
-                                        <option value="Expired">Expired</option>
-                                        <option value="Tidak Terpakai">Tidak Terpakai</option>
-                                        <option value="Over Stock">Over Stock</option>
+                                        <option value="Kemasan Rusak / Penyok">Kemasan Rusak / Penyok</option>
+                                        <option value="Mendekati / Lewat Expired">Mendekati / Lewat Expired</option>
+                                        <option value="Salah Kirim SKU / Varian">Salah Kirim SKU / Varian</option>
+                                        <option value="Over Order / Toko Menolak">Over Order / Toko Menolak</option>
                                     </select>
                                 </div>
                             </div>
@@ -1046,10 +1048,26 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                         <div>
                             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">7. User Login &amp; Manajemen Akun Kru</h2>
-                            <p class="text-xs sm:text-sm text-slate-500">Kelola sesi login Driver atau Admin, ganti pergantian shift kru, dan lihat status akun aktif.</p>
+                            <p class="text-xs sm:text-sm text-slate-500">Kelola sesi login Driver atau Admin, ganti pergantian shift kru, dan sinkronisasi database Supabase.</p>
                         </div>
                         <button onclick="logoutCurrentUser()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5 self-start sm:self-auto">
                             <i class="fa-solid fa-right-from-bracket"></i> Logout Sesi Aktif
+                        </button>
+                    </div>
+
+                    <!-- Banner Status Koneksi Supabase -->
+                    <div id="supabase-config-banner" class="p-4 rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-600 text-lg mt-0.5"></i>
+                            <div>
+                                <p id="supabase-banner-title" class="font-bold">Supabase Belum Terhubung (Mode Penyimpanan Browser Lokal)</p>
+                                <p id="supabase-banner-desc" class="text-xs text-amber-800 mt-0.5">
+                                    Data driver &amp; outlet saat ini hanya tersimpan di browser perangkat ini. Untuk sinkron ke semua HP &amp; laptop, isi <code>SUPABASE_URL</code> dan <code>SUPABASE_ANON_KEY</code> di file <code>index.html</code> GitHub Anda.
+                                </p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="manualSyncCloudNow()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-rotate"></i> Sinkronkan Sekarang
                         </button>
                     </div>
 
@@ -1151,7 +1169,7 @@
 
     <script>
         // =====================================================================
-        // KONFIGURASI SUPABASE (OPSIONAL — TETAP BERJALAN PENUH TANPA SUPABASE)
+        // KONFIGURASI SUPABASE (WAJIB DIISI AGAR SINKRON KE SEMUA HP & LAPTOP)
         // =====================================================================
         const SUPABASE_URL = 'https://fguczxkmpikhpsoukegs.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_8cmAGBH6QvSW_PAasy7h_A_ty6w4iDN';
@@ -1191,18 +1209,29 @@
                 ]
             },
             {
-              category: 'B. Lampu, Kaca & Visibilitas',
+                category: 'B. Mesin, Cairan & Kelistrikan',
+                icon: 'fa-car-battery',
+                color: 'text-amber-600',
+                items: [
+                    { id: 'oli_mesin', label: 'Level Oli Mesin & Tidak Ada Kebocoran' },
+                    { id: 'air_radiator', label: 'Air Radiator / Coolant & Selang' },
+                    { id: 'minyak_rem', label: 'Level Minyak Rem & Power Steering' },
+                    { id: 'aki_klakson', label: 'Kondisi Aki, Starter & Klakson' }
+                ]
+            },
+            {
+                category: 'C. Lampu, Kaca & Visibilitas',
                 icon: 'fa-lightbulb',
                 color: 'text-blue-600',
                 items: [
                     { id: 'lampu_utama', label: 'Lampu Utama (Dekat/Jauh) & Lampu Kota' },
                     { id: 'lampu_sein', label: 'Lampu Sein & Lampu Hazard' },
                     { id: 'lampu_rem', label: 'Lampu Rem & Lampu Mundur + Alarm' },
-                    { id: 'wiper_spion', label: 'Wiper, Air Wiper & Kaca Spion Lengkap' } 
+                    { id: 'wiper_spion', label: 'Wiper, Air Wiper & Kaca Spion Lengkap' }
                 ]
             },
             {
-                 category: 'C. Box Kargo, Dokumen & Safety',
+                category: 'D. Box Kargo, Dokumen & Safety',
                 icon: 'fa-shield-halved',
                 color: 'text-emerald-600',
                 items: [
@@ -1210,17 +1239,6 @@
                     { id: 'apar_p3k', label: 'APAR, Kotak P3K, Segitiga Pengaman & Dongkrak' },
                     { id: 'dokumen_kendaraan', label: 'STNK, Buku KIR & Kartu Uji Emisi Berlaku' },
                     { id: 'sim_driver', label: 'SIM Driver Aktif & Sesuai Golongan' }
-                ]
-            },
-            {   
-                    category: 'D. Kebersihan',
-                icon: 'fa-car-battery',
-                color: 'text-amber-600',
-                items: [
-                    { id: 'Dalam Box', label: 'Area Dalam BOX' },
-                    { id: 'Body Luar Box', label: 'Area Body Luar' },
-                    { id: 'Pallet', label: 'Area Alas Pallet ' },
-                    { id: 'Kontaminasi', label: 'Tidak kontaminasi Barang Haram atau Najis' }
                 ]
             }
         ];
@@ -1306,18 +1324,86 @@
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY) || memoryFallbackStore;
-                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+                const today = getTodayISO();
+                if (!raw) {
+                    const fresh = JSON.parse(JSON.stringify(DEFAULT_STATE));
+                    fresh.shiftDate = today;
+                    return fresh;
+                }
                 const parsed = JSON.parse(raw);
                 return {
                     ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
                     ...parsed,
+                    shiftDate: today,
                     auth: { ...DEFAULT_STATE.auth, ...(parsed.auth || {}) },
                     driver: { ...DEFAULT_STATE.driver, ...(parsed.driver || {}) },
                     route: { ...DEFAULT_STATE.route, ...(parsed.route || {}) },
                     checklist: { ...DEFAULT_STATE.checklist, ...(parsed.checklist || {}) }
                 };
             } catch (e) {
-                return JSON.parse(JSON.stringify(DEFAULT_STATE));
+                const fresh = JSON.parse(JSON.stringify(DEFAULT_STATE));
+                fresh.shiftDate = getTodayISO();
+                return fresh;
+            }
+        }
+
+        function resetOperationalShiftData(driverObj, roleLabel = 'Driver') {
+            appState.shiftDate = getTodayISO();
+            appState.route = {
+                kmAwal: '',
+                kmAkhir: '',
+                gpsAwal: null,
+                gpsAkhir: null,
+                outlets: []
+            };
+            appState.checklist = {
+                items: {},
+                notes: '',
+                signature: null,
+                signedAt: null
+            };
+            appState.pods = [];
+            appState.returns = [];
+            currentPodPhotos = [];
+            currentReturnPhotos = [];
+            clearPhotoInput('pod');
+            clearPhotoInput('return');
+            clearSignaturePad();
+            clearPodSignaturePad();
+
+            const retContainer = document.getElementById('return-items-container');
+            if (retContainer) {
+                retContainer.innerHTML = '';
+                addReturnItemRow();
+            }
+
+            const nowTime = new Date().toTimeString().slice(0, 5);
+            appState.logs = [
+                {
+                    time: nowTime,
+                    text: `${roleLabel} ${driverObj.name} (${driverObj.plate}) memulai sesi shift baru`,
+                    type: 'success'
+                }
+            ];
+        }
+
+        function autoArchiveIfSessionHasData() {
+            const hasRouteInput = Boolean(
+                appState.route.kmAwal ||
+                appState.route.kmAkhir ||
+                appState.route.gpsAwal ||
+                appState.route.gpsAkhir ||
+                appState.route.outlets.length > 0
+            );
+            const hasChecklist = Object.keys(appState.checklist.items || {}).length > 0 || Boolean(appState.checklist.signature);
+            const hasPods = appState.pods.length > 0;
+            const hasReturns = appState.returns.length > 0;
+
+            if (hasRouteInput || hasChecklist || hasPods || hasReturns) {
+                const snap = buildCurrentSessionSnapshot();
+                snap.id = 'rep-' + Date.now();
+                snap.isLive = false;
+                appState.archivedReports.unshift(snap);
             }
         }
 
@@ -1327,7 +1413,7 @@
             try {
                 localStorage.setItem(STORAGE_KEY, serialized);
             } catch (e) {
-                // Safe fallback for sandboxed iframe (e.g. Canva)
+                // Safe fallback
             }
             if (!skipCloud && supabaseClient) {
                 pushToSupabase(false);
@@ -1621,7 +1707,7 @@
             deleteSavedFleet(selId);
         }
 
-        function handleLoginSubmit(e) {
+        async function handleLoginSubmit(e) {
             e.preventDefault();
             const role = document.querySelector('input[name="login-role"]:checked')?.value || 'Driver';
             const fleetId = document.getElementById('login-fleet-select').value;
@@ -1643,6 +1729,15 @@
                     return;
                 }
                 const adminName = document.getElementById('login-admin-name').value.trim() || 'Admin Logistik';
+                const isSwitchingFleet = appState.driver.plate !== found.plate || appState.driver.name !== found.driverName;
+                if (isSwitchingFleet) {
+                    autoArchiveIfSessionHasData();
+                    resetOperationalShiftData(
+                        { name: found.driverName, kenekName: found.kenekName || '', plate: found.plate, vehicleType: found.vehicleType },
+                        `Admin (${adminName})`
+                    );
+                }
+                appState.shiftDate = getTodayISO();
                 appState.driver = {
                     name: found.driverName,
                     kenekName: found.kenekName || '',
@@ -1657,8 +1752,9 @@
                     pin: enteredPin
                 };
                 pinErrorEl.classList.add('hidden');
-                saveState();
+                saveState(true);
                 closeLoginModal();
+                if (supabaseClient) await pullFromSupabase(false);
                 updateAllUI();
                 addLog(`Admin (${adminName}) berhasil login memantau armada ${found.plate}`, 'info');
                 showToast(`Selamat datang, ${adminName} (Admin)!`, 'success');
@@ -1670,12 +1766,14 @@
                     showToast('PIN salah! Login dibatalkan.', 'error');
                     return;
                 }
-                appState.driver = {
+                autoArchiveIfSessionHasData();
+                const nextDriver = {
                     name: found.driverName,
                     kenekName: found.kenekName || '',
                     plate: found.plate,
                     vehicleType: found.vehicleType
                 };
+                appState.driver = nextDriver;
                 appState.auth = {
                     ...appState.auth,
                     isLoggedIn: true,
@@ -1683,13 +1781,13 @@
                     activeUserName: found.driverName,
                     pin: enteredPin
                 };
+                resetOperationalShiftData(nextDriver, 'Driver');
                 pinErrorEl.classList.add('hidden');
                 saveState();
                 closeLoginModal();
                 switchTab('dashboard');
                 updateAllUI();
-                addLog(`Driver ${found.driverName} (${found.plate}) login memulai shift`, 'success');
-                showToast(`Login berhasil! Selamat bertugas, ${found.driverName}.`, 'success');
+                showToast(`Login berhasil! Form shift baru siap untuk ${found.driverName}.`, 'success');
             }
         }
 
@@ -2827,11 +2925,13 @@
             const kmAkhir = parseFloat(appState.route.kmAkhir);
             const totalKm = (!isNaN(kmAwal) && !isNaN(kmAkhir) && kmAkhir >= kmAwal) ? (kmAkhir - kmAwal) : 0;
             const completedOutlets = appState.route.outlets.filter(o => o.status === 'completed').length;
+            const todayDate = getTodayISO();
+            appState.shiftDate = todayDate;
 
             return {
                 id: 'active-session',
                 isLive: true,
-                date: appState.shiftDate || getTodayISO(),
+                date: todayDate,
                 driverName: appState.driver.name,
                 kenekName: appState.driver.kenekName || '-',
                 plate: appState.driver.plate,
@@ -3055,24 +3155,49 @@
         // =====================================================================
         // MODUL 7: USER LOGIN, PIN & SINKRONISASI SUPABASE (ADMIN ONLY)
         // =====================================================================
+        function updateSupabaseBannerUI(status = 'unconfigured', detail = '') {
+            const banner = document.getElementById('supabase-config-banner');
+            const title = document.getElementById('supabase-banner-title');
+            const desc = document.getElementById('supabase-banner-desc');
+            if (!banner || !title || !desc) return;
+
+            if (status === 'connected') {
+                banner.className = 'p-4 rounded-2xl border border-emerald-300 bg-emerald-50 text-emerald-900 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                title.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>Terhubung ke Database Cloud Supabase`;
+                desc.textContent = detail || 'Seluruh data driver, PIN, master outlet, ceklis, dan foto otomatis tersinkron ke semua perangkat.';
+            } else if (status === 'error') {
+                banner.className = 'p-4 rounded-2xl border border-rose-300 bg-rose-50 text-rose-900 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                title.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1.5"></i>Koneksi Supabase Gagal`;
+                desc.textContent = detail || 'Periksa kembali SUPABASE_URL, SUPABASE_ANON_KEY, dan tabel SQL di Supabase Anda.';
+            } else {
+                banner.className = 'p-4 rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                title.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-600 mr-1.5"></i>Supabase Belum Terhubung (Mode Penyimpanan Browser Lokal)`;
+                desc.innerHTML = `Data driver &amp; outlet saat ini hanya tersimpan di browser perangkat ini. Untuk sinkron ke semua HP &amp; laptop, isi <code>SUPABASE_URL</code> dan <code>SUPABASE_ANON_KEY</code> di file <code>index.html</code> GitHub Anda.`;
+            }
+        }
+
         async function initSupabaseClient() {
             const url = (SUPABASE_URL || '').trim();
             const key = (SUPABASE_ANON_KEY || '').trim();
             if (!url || !key || url.includes('YOUR_PROJECT_ID') || key.includes('YOUR_SUPABASE_ANON_PUBLIC_KEY') || !window.supabase) {
                 supabaseClient = null;
+                updateSupabaseBannerUI('unconfigured');
                 return;
             }
             try {
                 supabaseClient = window.supabase.createClient(url, key);
+                updateSupabaseBannerUI('connected');
                 await pullFromSupabase(false);
             } catch (e) {
                 supabaseClient = null;
+                updateSupabaseBannerUI('error', e.message || 'Gagal menginisialisasi klien Supabase.');
             }
         }
 
         async function manualSyncCloudNow() {
             if (!supabaseClient) {
-                showToast('Mode Lokal aktif (Supabase belum diisi di kode). Data tersimpan di browser.', 'info');
+                showToast('SUPABASE_URL & SUPABASE_ANON_KEY di index.html GitHub belum diisi!', 'warning');
+                updateSupabaseBannerUI('unconfigured');
                 return;
             }
             await pushToSupabase(true);
@@ -3122,8 +3247,10 @@
 
                 if (sessErr) throw sessErr;
 
+                updateSupabaseBannerUI('connected');
                 if (notify) showToast('Seluruh data berhasil tersimpan & tersinkron ke Supabase!', 'success');
             } catch (err) {
+                updateSupabaseBannerUI('error', err.message || 'Gagal menyimpan ke Supabase.');
                 if (notify) showToast('Gagal sinkron ke Supabase: ' + (err.message || 'Periksa tabel & API Key'), 'error');
             }
         }
@@ -3176,6 +3303,7 @@
 
                 saveState(true);
                 updateAllUI();
+                updateSupabaseBannerUI('connected');
 
                 const loginModal = document.getElementById('login-modal');
                 if (loginModal && !loginModal.classList.contains('hidden')) {
@@ -3186,6 +3314,7 @@
 
                 if (notify) showToast('Data terbaru berhasil ditarik dari Supabase.', 'success');
             } catch (err) {
+                updateSupabaseBannerUI('error', err.message || 'Gagal membaca data dari Supabase.');
                 if (notify) showToast('Gagal menarik data Supabase: ' + (err.message || 'Pastikan tabel sudah dibuat'), 'error');
             }
         }
@@ -3232,12 +3361,14 @@
         function quickLoginAsDriver(fleetId) {
             const found = appState.masterFleets.find(f => f.id === fleetId);
             if (!found) return;
-            appState.driver = {
+            autoArchiveIfSessionHasData();
+            const nextDriver = {
                 name: found.driverName,
                 kenekName: found.kenekName || '',
                 plate: found.plate,
                 vehicleType: found.vehicleType
             };
+            appState.driver = nextDriver;
             appState.auth = {
                 ...appState.auth,
                 isLoggedIn: true,
@@ -3245,10 +3376,21 @@
                 activeUserName: found.driverName,
                 pin: found.pin || '1234'
             };
+            resetOperationalShiftData(nextDriver, 'Driver');
             saveState();
             switchTab('dashboard');
             updateAllUI();
-            showToast(`Login simulasi sebagai Driver: ${found.driverName} (${found.plate})`, 'success');
+            showToast(`Login sebagai Driver: ${found.driverName} (${found.plate}) — form diperbarui`, 'success');
+        }
+
+        function logoutCurrentUser() {
+            autoArchiveIfSessionHasData();
+            resetOperationalShiftData(appState.driver, appState.auth.role || 'Driver');
+            appState.auth.isLoggedIn = false;
+            saveState();
+            updateAllUI();
+            openLoginModal(false);
+            showToast('Sesi diarsipkan & form shift dibersihkan.', 'info');
         }
 
         function logoutCurrentUser() {
@@ -3410,20 +3552,27 @@
                                         <th style="border:1px solid #cbd5e1; padding:5px; text-align:left;">Outlet</th>
                                         <th style="border:1px solid #cbd5e1; padding:5px; text-align:left;">No. SJ</th>
                                         <th style="border:1px solid #cbd5e1; padding:5px; text-align:left;">Penerima</th>
-                                        <th style="border:1px solid #cbd5e1; padding:5px; text-align:left;">Status</th>
+                                        <th style="border:1px solid #cbd5e1; padding:5px; text-align:left;">Status &amp; Catatan</th>
+                                        <th style="border:1px solid #cbd5e1; padding:5px; text-align:left;">Foto Bukti Pengiriman</th>
                                         <th style="border:1px solid #cbd5e1; padding:5px; text-align:left;">TTD Penerima</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    ${rep.pods.map(p => `
-                                        <tr>
-                                            <td>${escapeHtml(p.outlet)}</td>
-                                            <td>${escapeHtml(p.sj)}</td>
-                                            <td>${escapeHtml(p.receiver)}</td>
-                                            <td>${escapeHtml(p.status)}</td>
-                                            <td>${p.receiverSignature ? `<img src="${p.receiverSignature}" style="height:36px;">` : '-'}</td>
-                                        </tr>
-                                    `).join('')}
+                                    ${rep.pods.map(p => {
+                                        const podPhotos = (Array.isArray(p.photos) && p.photos.length) ? p.photos : (p.photo ? [p.photo] : []);
+                                        return `
+                                            <tr>
+                                                <td>${escapeHtml(p.outlet)}</td>
+                                                <td>${escapeHtml(p.sj)}</td>
+                                                <td>${escapeHtml(p.receiver)}</td>
+                                                <td>${escapeHtml(p.status)}${p.notes ? `<br><span style="color:#475569;">${escapeHtml(p.notes)}</span>` : ''}</td>
+                                                <td>
+                                                    ${podPhotos.length ? podPhotos.map(src => `<img src="${src}" style="max-height:95px; max-width:140px; object-fit:contain; border:1px solid #cbd5e1; margin:2px; border-radius:4px;">`).join('') : '-'}
+                                                </td>
+                                                <td>${p.receiverSignature ? `<img src="${p.receiverSignature}" style="height:36px;">` : '-'}</td>
+                                            </tr>
+                                        `;
+                                    }).join('')}
                                 </tbody>
                             </table>
                         ` : ''}
@@ -3436,17 +3585,24 @@
                                         <th style="border:1px solid #cbd5e1; padding:5px; text-align:left;">Outlet</th>
                                         <th style="border:1px solid #cbd5e1; padding:5px; text-align:left;">Alasan &amp; Catatan</th>
                                         <th style="border:1px solid #cbd5e1; padding:5px; text-align:left;">Daftar Barang</th>
+                                        <th style="border:1px solid #cbd5e1; padding:5px; text-align:left;">Foto Barang Retur</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    ${rep.returns.map(rt => `
-                                        <tr>
-                                            <td>${escapeHtml(rt.docNo)}</td>
-                                            <td>${escapeHtml(rt.outlet)}</td>
-                                            <td>${escapeHtml(rt.reason)}${rt.notes ? ` (${escapeHtml(rt.notes)})` : ''}</td>
-                                            <td>${rt.items.map(it => `${escapeHtml(it.name)} (${it.qty} ${escapeHtml(it.unit)})`).join(', ')}</td>
-                                        </tr>
-                                    `).join('')}
+                                    ${rep.returns.map(rt => {
+                                        const retPhotos = (Array.isArray(rt.photos) && rt.photos.length) ? rt.photos : (rt.photo ? [rt.photo] : []);
+                                        return `
+                                            <tr>
+                                                <td>${escapeHtml(rt.docNo)}</td>
+                                                <td>${escapeHtml(rt.outlet)}</td>
+                                                <td>${escapeHtml(rt.reason)}${rt.notes ? ` (${escapeHtml(rt.notes)})` : ''}</td>
+                                                <td>${rt.items.map(it => `${escapeHtml(it.name)} (${it.qty} ${escapeHtml(it.unit)})`).join(', ')}</td>
+                                                <td>
+                                                    ${retPhotos.length ? retPhotos.map(src => `<img src="${src}" style="max-height:95px; max-width:140px; object-fit:contain; border:1px solid #cbd5e1; margin:2px; border-radius:4px;">`).join('') : '-'}
+                                                </td>
+                                            </tr>
+                                        `;
+                                    }).join('')}
                                 </tbody>
                             </table>
                         ` : ''}
@@ -3474,7 +3630,6 @@
                 `);
                 win.document.close();
             } else {
-                // Fallback jika dijalankan di iframe Canva yang memblokir window.open
                 window.print();
             }
         }
