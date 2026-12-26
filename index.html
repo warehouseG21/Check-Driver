@@ -768,37 +768,6 @@
                             </div>
                         </div>
 
-                        <!-- Panel Konfigurasi Backend Supabase -->
-                        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div>
-                                    <p class="text-xs font-bold text-emerald-900 uppercase flex items-center gap-1.5">
-                                        <i class="fa-solid fa-database text-emerald-600"></i> Backend Database Supabase
-                                    </p>
-                                    <p class="text-xs text-emerald-700">Hubungkan ke project Supabase untuk menyimpan Arsip Report secara online (cloud).</p>
-                                </div>
-                                <span id="supabase-status-badge" class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-600 text-[10px] font-bold">Offline (Lokal)</span>
-                            </div>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-[11px] font-semibold text-emerald-800 mb-1">Supabase Project URL</label>
-                                    <input type="text" id="supabase-url-input" placeholder="https://xxxx.supabase.co" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-semibold text-emerald-800 mb-1">Supabase Anon Key</label>
-                                    <input type="password" id="supabase-key-input" placeholder="eyJhbGciOiJIUzI1NiIs..." class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                                </div>
-                            </div>
-                            <div class="flex flex-wrap justify-end gap-2">
-                                <button type="button" onclick="syncReportsFromSupabase()" class="px-4 py-2 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-rotate"></i> Tarik Report dari Cloud
-                                </button>
-                                <button type="button" onclick="saveSupabaseConfig()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-plug"></i> Simpan &amp; Hubungkan
-                                </button>
-                            </div>
-                        </div>
-
                         <div id="user-management-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
                     </div>
                 </section>
@@ -859,59 +828,22 @@
         let tempPODSignature = '';
         let tempReturnPhotos = [];
 
-        // Konfigurasi & Client Supabase
-        const SUPABASE_URL = 'https://fguczxkmpikhpsoukegs.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_8cmAGBH6QvSW_PAasy7h_A_ty6w4iDN';
+        // Konfigurasi & Client Supabase (isi langsung di sini agar otomatis terhubung)
+        const SUPABASE_URL = 'https://fguczxkmpikhpsoukegs.supabase.co';      
+        const SUPABASE_ANON_KEY = 'sb_publishable_8cmAGBH6QvSW_PAasy7h_A_ty6w4iDN'; 
         let supabaseClient = null;
 
-        function getSupabaseConfig() {
-            try {
-                const raw = localStorage.getItem(SUPABASE_CONFIG_KEY);
-                return raw ? JSON.parse(raw) : { url: '', key: '' };
-            } catch (e) {
-                return { url: '', key: '' };
-            }
-        }
-
         function initSupabaseClient() {
-            const cfg = getSupabaseConfig();
-            const badge = document.getElementById('supabase-status-badge');
-            const urlEl = document.getElementById('supabase-url-input');
-            const keyEl = document.getElementById('supabase-key-input');
-            if (urlEl) urlEl.value = cfg.url || '';
-            if (keyEl) keyEl.value = cfg.key || '';
-
-            if (cfg.url && cfg.key && window.supabase) {
+            if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) {
                 try {
-                    supabaseClient = window.supabase.createClient(cfg.url, cfg.key);
-                    if (badge) {
-                        badge.textContent = 'Terhubung ke Supabase';
-                        badge.className = 'px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-bold';
-                    }
+                    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     return true;
                 } catch (err) {
                     console.error('Supabase init error:', err);
                 }
             }
             supabaseClient = null;
-            if (badge) {
-                badge.textContent = 'Offline (Lokal)';
-                badge.className = 'px-2.5 py-1 rounded-full bg-slate-200 text-slate-600 text-[10px] font-bold';
-            }
             return false;
-        }
-
-        function saveSupabaseConfig() {
-            const url = (document.getElementById('supabase-url-input')?.value || '').trim();
-            const key = (document.getElementById('supabase-key-input')?.value || '').trim();
-            localStorage.setItem(SUPABASE_CONFIG_KEY, JSON.stringify({ url, key }));
-            const ok = initSupabaseClient();
-            if (ok) {
-                showToast('Konfigurasi Supabase disimpan & terhubung!', 'success');
-                syncReportsFromSupabase();
-            } else {
-                showToast('Konfigurasi dikosongkan. Mode offline (lokal) aktif.', 'info');
-            }
         }
 
         async function uploadReportToSupabase(reportRecord) {
