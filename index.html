@@ -137,7 +137,6 @@
                         <label for="login-pin" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                             <i class="fa-solid fa-key text-blue-600"></i> <span id="login-pin-label">Masukkan PIN Driver *</span>
                         </label>
-                        <span id="login-pin-hint" class="text-[10px] font-semibold text-slate-400">Default Driver: 1234</span>
                     </div>
                     <input type="password" id="login-pin" required maxlength="6" inputmode="numeric" placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-base font-mono tracking-widest text-center font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <p id="login-pin-error" class="hidden text-xs font-bold text-rose-600 text-center pt-1">
@@ -728,7 +727,15 @@
                                 <h3 class="font-bold text-slate-900 text-base"><i class="fa-solid fa-box-archive text-blue-600 mr-2"></i>Arsip Report Tersimpan</h3>
                                 <p class="text-xs text-slate-500">Lihat kembali riwayat laporan shift driver sesuai tanggal yang dipilih.</p>
                             </div>
-                            <input type="date" id="report-filter-date" onchange="renderSavedReports()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold">
+                            <div class="flex flex-wrap items-center gap-2 no-print">
+                                <button type="button" onclick="forceUploadAllReportsToCloud()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload ke Cloud
+                                </button>
+                                <button type="button" onclick="syncReportsFromSupabase()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-rotate"></i> Tarik dari Cloud
+                                </button>
+                                <input type="date" id="report-filter-date" onchange="renderSavedReports()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold">
+                            </div>
                         </div>
                         <div id="saved-reports-list" class="space-y-3"></div>
                     </div>
@@ -864,7 +871,7 @@
         async function uploadReportToSupabase(reportRecord) {
             if (!supabaseClient) return false;
             try {
-                const { error } = await supabaseClient.from('shift_reports').insert([{
+                const { error } = await supabaseClient.from('shift_reports').upsert([{
                     id: reportRecord.id,
                     report_date: reportRecord.date,
                     driver: reportRecord.driver,
@@ -878,6 +885,34 @@
                 console.error('Supabase upload error:', err);
                 showToast('Gagal kirim ke Supabase (tersimpan di lokal).', 'warning');
                 return false;
+            }
+        }
+
+        async function forceUploadAllReportsToCloud() {
+            if (!initSupabaseClient() && !supabaseClient) {
+                showToast('Supabase belum terhubung.', 'error');
+                return;
+            }
+            const reports = state.savedReports || [];
+            if (!reports.length) {
+                showToast('Tidak ada arsip report lokal untuk diunggah.', 'info');
+                return;
+            }
+            showToast(`Mengunggah ${reports.length} report ke Cloud...`, 'info');
+            try {
+                const rows = reports.map(r => ({
+                    id: r.id,
+                    report_date: r.date,
+                    driver: r.driver,
+                    plate: r.plate,
+                    payload: r
+                }));
+                const { error } = await supabaseClient.from('shift_reports').upsert(rows);
+                if (error) throw error;
+                showToast(`${reports.length} report berhasil diunggah ke Supabase!`, 'success');
+            } catch (err) {
+                console.error('Force upload reports error:', err);
+                showToast('Gagal upload report ke Supabase. Cek izin tabel/RLS.', 'error');
             }
         }
 
@@ -1083,7 +1118,10 @@
 
             if (tabName === 'ceklis') setTimeout(initSignatureCanvas, 50);
             if (tabName === 'pengiriman') setTimeout(initPODSignatureCanvas, 50);
-            if (tabName === 'report') renderReport();
+            if (tabName === 'report') {
+                renderReport();
+                if (supabaseClient) syncReportsFromSupabase();
+            }
             toggleMobileSidebar(false);
         }
 
