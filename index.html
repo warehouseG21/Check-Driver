@@ -1127,7 +1127,7 @@
             confirmCallback = null;
         }
 
-        function openLoginModal() {
+        function openLoginModal(canClose = true) {
             const select = document.getElementById('login-fleet-select');
             if (select) {
                 select.innerHTML = state.fleets.map(f => `<option value="${f.id}">${f.plate} — ${f.driver}</option>`).join('');
@@ -1139,6 +1139,8 @@
             document.getElementById('login-admin-name').value = state.adminName || 'Admin Logistik';
             document.getElementById('login-pin').value = '';
             document.getElementById('login-pin-error').classList.add('hidden');
+            const closeBtn = document.getElementById('close-login-btn');
+            if (closeBtn) closeBtn.classList.toggle('hidden', !canClose);
             syncLoginNamePlaceholder();
             document.getElementById('login-modal').classList.remove('hidden');
         }
@@ -1195,6 +1197,7 @@
                 state.activeFleetId = fleet.id;
             }
             errEl.classList.add('hidden');
+            sessionStorage.setItem('check_driver_logged_in', '1');
             saveState();
             closeLoginModal();
             renderAll();
@@ -2229,6 +2232,9 @@
             if (initSupabaseClient()) {
                 syncMasterDataFromSupabase();
                 syncReportsFromSupabase();
+            }
+            if (!sessionStorage.getItem('check_driver_logged_in')) {
+                openLoginModal(false);
             }
         };
     </script>
