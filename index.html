@@ -1673,9 +1673,14 @@
                         </div>
                         <div class="flex items-center gap-2">
                             ${r.signatureData ? `<img src="${r.signatureData}" onclick="openImageModal('${r.signatureData}','TTD ${r.driver} (${r.date})')" class="h-12 w-24 object-contain bg-white border border-slate-200 rounded-lg cursor-pointer" title="Lihat TTD">` : '<span class="text-[11px] text-slate-400 italic">Tanpa TTD</span>'}
-                            <button type="button" onclick="exportSavedReportPDF('${r.id}')" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm shrink-0">
-                                <i class="fa-solid fa-file-pdf"></i> Lihat PDF
-                            </button>
+                            <div class="flex flex-col gap-1.5 shrink-0">
+                                <button type="button" onclick="exportSavedReportPDF('${r.id}')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-file-pdf"></i> Lihat PDF
+                                </button>
+                                <button type="button" onclick="confirmDeleteSavedReport('${r.id}')" class="px-3 py-1.5 rounded-xl border border-rose-200 bg-white hover:bg-rose-50 text-rose-600 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-trash"></i> Hapus
+                                </button>
+                            </div>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs pt-2 border-t border-slate-200">
@@ -1687,6 +1692,38 @@
                     ${r.checklistNotes && r.checklistNotes !== '-' ? `<p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg"><strong>Catatan Temuan:</strong> ${r.checklistNotes}</p>` : ''}
                 </div>
             `).join('') || '<p class="text-xs text-slate-400 italic">Belum ada arsip report tersimpan untuk tanggal ini.</p>';
+        }
+
+        async function deleteSavedReport(reportId) {
+            state.savedReports = (state.savedReports || []).filter(r => r.id !== reportId);
+            saveState();
+            renderSavedReports();
+
+            if (supabaseClient) {
+                try {
+                    const { error } = await supabaseClient
+                        .from('shift_reports')
+                        .delete()
+                        .eq('id', reportId);
+                    if (error) throw error;
+                    showToast('Arsip report dihapus dari lokal & Supabase.', 'success');
+                } catch (err) {
+                    console.error('Supabase delete error:', err);
+                    showToast('Report dihapus di lokal, namun gagal hapus di Supabase.', 'warning');
+                }
+            } else {
+                showToast('Arsip report berhasil dihapus.', 'info');
+            }
+        }
+
+        function confirmDeleteSavedReport(reportId) {
+            const report = (state.savedReports || []).find(r => r.id === reportId);
+            const label = report ? `${report.driver} (${report.date})` : 'laporan ini';
+            openConfirmModal(
+                'Hapus Arsip Report?',
+                `Laporan ${label} akan dihapus secara permanen dari Arsip Report.`,
+                () => deleteSavedReport(reportId)
+            );
         }
 
         function handleAddPOD(e) {
