@@ -768,6 +768,21 @@
                             </div>
                         </div>
 
+                        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs font-bold text-emerald-800 uppercase"><i class="fa-solid fa-cloud mr-1"></i>Sinkronisasi Master Data (PC ↔ HP)</p>
+                                <p class="text-xs text-emerald-700">Gunakan tombol ini agar daftar Driver, Armada &amp; Outlet di semua perangkat sama.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="forceUploadMasterData()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload ke Cloud
+                                </button>
+                                <button type="button" onclick="forceSyncAllFromCloud()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-bold transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-rotate"></i> Tarik dari Cloud
+                                </button>
+                            </div>
+                        </div>
+
                         <div id="user-management-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
                     </div>
                 </section>
@@ -829,8 +844,8 @@
         let tempReturnPhotos = [];
 
         // Konfigurasi & Client Supabase (isi langsung di sini agar otomatis terhubung)
-        const SUPABASE_URL = 'https://fguczxkmpikhpsoukegs.supabase.co';      
-        const SUPABASE_ANON_KEY = 'sb_publishable_8cmAGBH6QvSW_PAasy7h_A_ty6w4iDN'; 
+        const SUPABASE_URL = 'https://fguczxkmpikhpsoukegs.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_8cmAGBH6QvSW_PAasy7h_A_ty6w4iDN';
         let supabaseClient = null;
 
         function initSupabaseClient() {
@@ -892,6 +907,82 @@
             } catch (err) {
                 console.error('Supabase sync error:', err);
                 showToast('Gagal menarik data dari Supabase. Cek URL/Key/Tabel.', 'error');
+            }
+        }
+
+        async function uploadMasterDataToSupabase() {
+            if (!supabaseClient) return false;
+            try {
+                const { error } = await supabaseClient.from('app_settings').upsert({
+                    id: 'global_master',
+                    payload: {
+                        fleets: state.fleets,
+                        masterOutlets: state.masterOutlets,
+                        adminPin: state.adminPin
+                    },
+                    updated_at: new Date().toISOString()
+                });
+                if (error) throw error;
+                return true;
+            } catch (err) {
+                console.error('Gagal sync master ke Supabase:', err);
+                return false;
+            }
+        }
+
+        async function forceUploadMasterData() {
+            if (!initSupabaseClient() && !supabaseClient) {
+                showToast('Supabase belum terhubung.', 'error');
+                return;
+            }
+            const ok = await uploadMasterDataToSupabase();
+            if (ok) {
+                showToast('Master Data berhasil diunggah ke Cloud Supabase!', 'success');
+            } else {
+                showToast('Gagal mengunggah ke Supabase. Pastikan tabel app_settings sudah dibuat.', 'error');
+            }
+        }
+
+        async function forceSyncAllFromCloud() {
+            if (!initSupabaseClient() && !supabaseClient) {
+                showToast('Supabase belum terhubung.', 'error');
+                return;
+            }
+            await syncMasterDataFromSupabase();
+            await syncReportsFromSupabase();
+            showToast('Data terbaru berhasil ditarik dari Cloud!', 'success');
+        }
+
+        async function syncMasterDataFromSupabase() {
+            if (!supabaseClient) return;
+            try {
+                const { data, error } = await supabaseClient
+                    .from('app_settings')
+                    .select('payload')
+                    .eq('id', 'global_master')
+                    .maybeSingle();
+                if (error) throw error;
+                if (data && data.payload) {
+                    const p = data.payload;
+                    if (Array.isArray(p.fleets) && p.fleets.length) {
+                        state.fleets = p.fleets;
+                        if (!state.fleets.some(f => f.id === state.activeFleetId)) {
+                            state.activeFleetId = state.fleets[0].id;
+                        }
+                    }
+                    if (Array.isArray(p.masterOutlets)) {
+                        state.masterOutlets = p.masterOutlets;
+                        state.routes = state.masterOutlets.map(o => {
+                            const existing = state.routes.find(r => r.id === o.id);
+                            return existing || { ...o, visited: false, time: '' };
+                        });
+                    }
+                    if (p.adminPin) state.adminPin = p.adminPin;
+                    saveState();
+                    renderAll();
+                }
+            } catch (err) {
+                console.error('Gagal menarik master dari Supabase:', err);
             }
         }
 
@@ -1178,6 +1269,7 @@
             state.fleets.push(newFleet);
             state.activeFleetId = newFleet.id;
             saveState();
+            uploadMasterDataToSupabase();
             renderSavedFleetsList();
             renderAll();
             showToast('Kru & armada baru ditambahkan.', 'success');
@@ -1191,6 +1283,7 @@
             f.vehicleType = document.getElementById('input-vehicle-type').value.trim() || f.vehicleType;
             f.pin = document.getElementById('input-driver-pin').value.trim() || '1234';
             saveState();
+            uploadMasterDataToSupabase();
             document.getElementById('driver-edit-box').classList.add('hidden');
             renderAll();
             showToast('Profil kru & armada diperbarui.', 'success');
@@ -1204,6 +1297,7 @@
             state.fleets = state.fleets.filter(f => f.id !== id);
             if (state.activeFleetId === id) state.activeFleetId = state.fleets[0].id;
             saveState();
+            uploadMasterDataToSupabase();
             renderSavedFleetsList();
             renderAll();
             showToast('Armada dihapus.', 'info');
@@ -1672,6 +1766,7 @@
             state.masterOutlets.push(newOut);
             state.routes.push({ ...newOut, visited: false, time: '' });
             saveState();
+            uploadMasterDataToSupabase();
             e.target.reset();
             renderAll();
             showToast(`Outlet "${name}" ditambahkan.`, 'success');
@@ -1681,6 +1776,7 @@
             state.masterOutlets = state.masterOutlets.filter(o => o.id !== id);
             state.routes = state.routes.filter(r => r.id !== id);
             saveState();
+            uploadMasterDataToSupabase();
             renderAll();
         }
 
@@ -1692,6 +1788,7 @@
             }
             state.adminPin = newPin;
             saveState();
+            uploadMasterDataToSupabase();
             showToast('PIN Admin berhasil diperbarui.', 'success');
         }
 
@@ -2130,6 +2227,7 @@
         window.onload = () => {
             renderAll();
             if (initSupabaseClient()) {
+                syncMasterDataFromSupabase();
                 syncReportsFromSupabase();
             }
         };
