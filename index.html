@@ -1155,7 +1155,6 @@
             document.getElementById('login-driver-section').classList.toggle('hidden', isAdmin);
             document.getElementById('login-admin-name-box').classList.toggle('hidden', !isAdmin);
             document.getElementById('login-pin-label').textContent = isAdmin ? 'Masukkan PIN Admin *' : 'Masukkan PIN Driver *';
-            document.getElementById('login-pin-hint').textContent = isAdmin ? 'Default Admin: 9999' : 'Default Driver: 1234';
             document.getElementById('login-submit-text').textContent = isAdmin ? 'Masuk sebagai Admin' : 'Masuk sebagai Driver';
             document.getElementById('login-submit-btn').className = isAdmin
                 ? 'w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold shadow-sm transition flex items-center justify-center gap-2'
