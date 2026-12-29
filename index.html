@@ -994,6 +994,15 @@
                 if (p.adminPin) state.adminPin = p.adminPin;
                 saveState();
                 renderAll();
+
+                // Perbarui dropdown Armada & Driver di modal login jika sedang terbuka
+                const loginModal = document.getElementById('login-modal');
+                const loginSelect = document.getElementById('login-fleet-select');
+                if (loginModal && !loginModal.classList.contains('hidden') && loginSelect) {
+                    loginSelect.innerHTML = state.fleets.map(f => `<option value="${f.id}">${f.plate} — ${f.driver}</option>`).join('');
+                    loginSelect.value = state.activeFleetId;
+                    onSelectLoginFleet(loginSelect.value);
+                }
             } catch (err) {
                 console.error('Gagal menarik master dari GSheet:', err);
             }
