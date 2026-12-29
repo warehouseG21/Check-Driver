@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Check Driver — Dashboard & Ceklis Operasional</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -471,7 +470,7 @@
                     <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
                         <div class="flex items-center justify-between mb-3">
                             <h3 class="font-bold text-slate-900 text-sm sm:text-base"><i class="fa-solid fa-clock-rotate-left text-blue-600 mr-2"></i>Aktivitas Operasional Terkini</h3>
-                            <span class="text-xs text-slate-400">Realtime tersimpan di browser</span>
+                            <span class="text-xs text-slate-400">Tersinkron ke Google Sheets</span>
                         </div>
                         <div id="recent-activity-list" class="space-y-2 text-xs sm:text-sm text-slate-600">
                             <p class="text-slate-400 italic">Belum ada aktivitas shift ini.</p>
@@ -581,7 +580,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Penerima *</label>
-                                <input type="text" id="pod-receiver" required placeholder="Contoh: Ibu Ani (Kepala Toko)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <input type="text" id="pod-receiver" required placeholder="Contoh: Ibu Ani (Kepala Toko)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                             </div>
                             <div class="sm:col-span-2 space-y-2">
                                 <label class="block text-xs font-semibold text-slate-600">Foto Bukti Serah Terima (Kamera / Galeri — Kompres Otomatis)</label>
@@ -599,7 +598,7 @@
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Catatan Pengiriman</label>
-                                <input type="text" id="pod-notes" placeholder="Nomor SJ / keterangan tambahan" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <input type="text" id="pod-notes" placeholder="Nomor SJ / keterangan tambahan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                             </div>
                             <div class="sm:col-span-2">
                                 <div class="flex items-center justify-between mb-1.5">
@@ -652,7 +651,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Produk / SKU *</label>
-                                <input type="text" id="return-product" required placeholder="Contoh: Susu UHT 1L" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+                                <input type="text" id="return-product" required placeholder="Contoh: Susu UHT 1L" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah (Qty / Karton) *</label>
@@ -689,7 +688,7 @@
                     <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-5 text-white shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                         <div>
                             <h3 class="font-extrabold text-base">Selesai Shift &amp; Simpan ke Report?</h3>
-                            <p class="text-xs text-blue-100 mt-0.5">Seluruh data KM, Rute, Ceklis + TTD, POD, dan Return akan diarsipkan ke Report &amp; tampilan form kembali ke semula.</p>
+                            <p class="text-xs text-blue-100 mt-0.5">Seluruh data KM, Rute, Ceklis + TTD, POD, dan Return akan diarsipkan ke Google Sheets &amp; tampilan form kembali ke semula.</p>
                         </div>
                         <button type="button" onclick="saveShiftToReport()" class="px-5 py-3 rounded-xl bg-white text-blue-700 hover:bg-blue-50 text-xs sm:text-sm font-extrabold shadow-sm transition shrink-0 flex items-center gap-2">
                             <i class="fa-solid fa-cloud-arrow-up"></i> Simpan ke Report &amp; Reset Form
@@ -725,14 +724,14 @@
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <div>
                                 <h3 class="font-bold text-slate-900 text-base"><i class="fa-solid fa-box-archive text-blue-600 mr-2"></i>Arsip Report Tersimpan</h3>
-                                <p class="text-xs text-slate-500">Lihat kembali riwayat laporan shift driver sesuai tanggal yang dipilih.</p>
+                                <p class="text-xs text-slate-500">Tersinkron dengan database Google Sheets.</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2 no-print">
                                 <button type="button" onclick="forceUploadAllReportsToCloud()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload ke Cloud
+                                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload ke Google Sheets
                                 </button>
-                                <button type="button" onclick="syncReportsFromSupabase()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-rotate"></i> Tarik dari Cloud
+                                <button type="button" onclick="syncReportsFromGSheet()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-rotate"></i> Tarik dari Sheet
                                 </button>
                                 <input type="date" id="report-filter-date" onchange="renderSavedReports()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold">
                             </div>
@@ -777,15 +776,15 @@
 
                         <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
                             <div>
-                                <p class="text-xs font-bold text-emerald-800 uppercase"><i class="fa-solid fa-cloud mr-1"></i>Sinkronisasi Master Data (PC ↔ HP)</p>
+                                <p class="text-xs font-bold text-emerald-800 uppercase"><i class="fa-solid fa-table mr-1"></i>Sinkronisasi Master Data Google Sheets (PC ↔ HP)</p>
                                 <p class="text-xs text-emerald-700">Gunakan tombol ini agar daftar Driver, Armada &amp; Outlet di semua perangkat sama.</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <button type="button" onclick="forceUploadMasterData()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload ke Cloud
+                                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload ke Sheet
                                 </button>
                                 <button type="button" onclick="forceSyncAllFromCloud()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-bold transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-rotate"></i> Tarik dari Cloud
+                                    <i class="fa-solid fa-rotate"></i> Tarik dari Sheet
                                 </button>
                             </div>
                         </div>
@@ -800,6 +799,16 @@
 
     <script>
         const STORAGE_KEY = 'check_driver_app_v1';
+
+        // =========================================================================
+        // KONFIGURASI BACKEND GOOGLE SHEETS (APPS SCRIPT WEB APP)
+        // Tempel URL Web App hasil deploy dari google_apps_script_backend.gs di sini
+        // =========================================================================
+        const GSHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyXuZOy8oQVZg6PGxcs8y-7ePr_X7lOQI2AQ1u0vxUnqbeOcXFFnbJIx2YOm6M-xxbO/exec';
+
+        function isGSheetConfigured() {
+            return GSHEET_WEBAPP_URL && GSHEET_WEBAPP_URL.startsWith('https://script.google.com/');
+        }
 
         const DEFAULT_CHECKLIST = [
             { id: 'rem', label: 'Sistem Rem & Handbrake', status: '' },
@@ -850,47 +859,36 @@
         let tempPODSignature = '';
         let tempReturnPhotos = [];
 
-        // Konfigurasi & Client Supabase (isi langsung di sini agar otomatis terhubung)
-        const SUPABASE_URL = 'https://fguczxkmpikhpsoukegs.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_8cmAGBH6QvSW_PAasy7h_A_ty6w4iDN';
-        let supabaseClient = null;
-
-        function initSupabaseClient() {
-            if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) {
-                try {
-                    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-                    return true;
-                } catch (err) {
-                    console.error('Supabase init error:', err);
-                }
+        // Helper POST ke Google Apps Script (text/plain agar bebas CORS preflight)
+        async function gsheetPost(payloadObj) {
+            if (!isGSheetConfigured()) {
+                return { ok: false, error: 'GSHEET_WEBAPP_URL belum diisi.' };
             }
-            supabaseClient = null;
-            return false;
+            const res = await fetch(GSHEET_WEBAPP_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payloadObj)
+            });
+            return await res.json();
         }
 
-        async function uploadReportToSupabase(reportRecord) {
-            if (!supabaseClient) return false;
+        async function uploadReportToGSheet(reportRecord) {
+            if (!isGSheetConfigured()) return false;
             try {
-                const { error } = await supabaseClient.from('shift_reports').upsert([{
-                    id: reportRecord.id,
-                    report_date: reportRecord.date,
-                    driver: reportRecord.driver,
-                    plate: reportRecord.plate,
-                    payload: reportRecord
-                }]);
-                if (error) throw error;
-                showToast('Laporan tersinkron ke cloud Supabase!', 'success');
+                const json = await gsheetPost({ action: 'upsertReport', report: reportRecord });
+                if (!json.ok) throw new Error(json.error || 'Gagal menyimpan');
+                showToast('Laporan tersinkron ke Google Sheets!', 'success');
                 return true;
             } catch (err) {
-                console.error('Supabase upload error:', err);
-                showToast('Gagal kirim ke Supabase (tersimpan di lokal).', 'warning');
+                console.error('GSheet upload error:', err);
+                showToast('Gagal kirim ke Google Sheets (tersimpan di lokal).', 'warning');
                 return false;
             }
         }
 
         async function forceUploadAllReportsToCloud() {
-            if (!initSupabaseClient() && !supabaseClient) {
-                showToast('Supabase belum terhubung.', 'error');
+            if (!isGSheetConfigured()) {
+                showToast('URL Google Apps Script belum diisi di check_driver.html.', 'error');
                 return;
             }
             const reports = state.savedReports || [];
@@ -898,127 +896,107 @@
                 showToast('Tidak ada arsip report lokal untuk diunggah.', 'info');
                 return;
             }
-            showToast(`Mengunggah ${reports.length} report ke Cloud...`, 'info');
+            showToast(`Mengunggah ${reports.length} report ke Google Sheets...`, 'info');
             try {
-                const rows = reports.map(r => ({
-                    id: r.id,
-                    report_date: r.date,
-                    driver: r.driver,
-                    plate: r.plate,
-                    payload: r
-                }));
-                const { error } = await supabaseClient.from('shift_reports').upsert(rows);
-                if (error) throw error;
-                showToast(`${reports.length} report berhasil diunggah ke Supabase!`, 'success');
+                const json = await gsheetPost({ action: 'upsertReportsBatch', reports });
+                if (!json.ok) throw new Error(json.error || 'Gagal batch upload');
+                showToast(`${reports.length} report berhasil diunggah ke Google Sheets!`, 'success');
             } catch (err) {
                 console.error('Force upload reports error:', err);
-                showToast('Gagal upload report ke Supabase. Cek izin tabel/RLS.', 'error');
+                showToast('Gagal upload report ke Google Sheets.', 'error');
             }
         }
 
-        async function syncReportsFromSupabase() {
-            if (!supabaseClient) {
-                showToast('Supabase belum dihubungkan.', 'warning');
-                return;
-            }
+        async function syncReportsFromGSheet() {
+            if (!isGSheetConfigured()) return;
             try {
-                const { data, error } = await supabaseClient
-                    .from('shift_reports')
-                    .select('*')
-                    .order('created_at', { ascending: false })
-                    .limit(100);
-                if (error) throw error;
+                const res = await fetch(`${GSHEET_WEBAPP_URL}?action=getReports`);
+                const json = await res.json();
+                if (!json.ok) throw new Error(json.error || 'Gagal menarik laporan');
 
-                if (Array.isArray(data)) {
-                    const cloudReports = data.map(row => row.payload).filter(Boolean);
+                if (Array.isArray(json.reports)) {
+                    const cloudReports = json.reports.filter(Boolean);
                     const mapById = new Map();
                     cloudReports.forEach(r => mapById.set(r.id, r));
                     (state.savedReports || []).forEach(r => { if (!mapById.has(r.id)) mapById.set(r.id, r); });
                     state.savedReports = Array.from(mapById.values());
                     saveState();
                     renderSavedReports();
-                    showToast(`${cloudReports.length} report berhasil ditarik dari Supabase.`, 'success');
+                    showToast(`${cloudReports.length} report ditarik dari Google Sheets.`, 'success');
                 }
             } catch (err) {
-                console.error('Supabase sync error:', err);
-                showToast('Gagal menarik data dari Supabase. Cek URL/Key/Tabel.', 'error');
+                console.error('GSheet sync reports error:', err);
+                showToast('Gagal menarik data dari Google Sheets.', 'error');
             }
         }
 
-        async function uploadMasterDataToSupabase() {
-            if (!supabaseClient) return false;
+        async function uploadMasterDataToGSheet() {
+            if (!isGSheetConfigured()) return false;
             try {
-                const { error } = await supabaseClient.from('app_settings').upsert({
-                    id: 'global_master',
-                    payload: {
+                const json = await gsheetPost({
+                    action: 'upsertSettings',
+                    settings: {
                         fleets: state.fleets,
                         masterOutlets: state.masterOutlets,
                         adminPin: state.adminPin
-                    },
-                    updated_at: new Date().toISOString()
+                    }
                 });
-                if (error) throw error;
-                return true;
+                return !!json.ok;
             } catch (err) {
-                console.error('Gagal sync master ke Supabase:', err);
+                console.error('Gagal sync master ke GSheet:', err);
                 return false;
             }
         }
 
         async function forceUploadMasterData() {
-            if (!initSupabaseClient() && !supabaseClient) {
-                showToast('Supabase belum terhubung.', 'error');
+            if (!isGSheetConfigured()) {
+                showToast('URL Google Apps Script belum diisi di check_driver.html.', 'error');
                 return;
             }
-            const ok = await uploadMasterDataToSupabase();
+            const ok = await uploadMasterDataToGSheet();
             if (ok) {
-                showToast('Master Data berhasil diunggah ke Cloud Supabase!', 'success');
+                showToast('Master Data berhasil diunggah ke Google Sheets!', 'success');
             } else {
-                showToast('Gagal mengunggah ke Supabase. Pastikan tabel app_settings sudah dibuat.', 'error');
+                showToast('Gagal mengunggah Master Data ke Google Sheets.', 'error');
+            }
+        }
+
+        async function syncMasterDataFromGSheet() {
+            if (!isGSheetConfigured()) return;
+            try {
+                const res = await fetch(`${GSHEET_WEBAPP_URL}?action=getSettings`);
+                const json = await res.json();
+                if (!json.ok || !json.settings) return;
+                const p = json.settings;
+                if (Array.isArray(p.fleets) && p.fleets.length) {
+                    state.fleets = p.fleets;
+                    if (!state.fleets.some(f => f.id === state.activeFleetId)) {
+                        state.activeFleetId = state.fleets[0].id;
+                    }
+                }
+                if (Array.isArray(p.masterOutlets)) {
+                    state.masterOutlets = p.masterOutlets;
+                    state.routes = state.masterOutlets.map(o => {
+                        const existing = state.routes.find(r => r.id === o.id);
+                        return existing || { ...o, visited: false, time: '' };
+                    });
+                }
+                if (p.adminPin) state.adminPin = p.adminPin;
+                saveState();
+                renderAll();
+            } catch (err) {
+                console.error('Gagal menarik master dari GSheet:', err);
             }
         }
 
         async function forceSyncAllFromCloud() {
-            if (!initSupabaseClient() && !supabaseClient) {
-                showToast('Supabase belum terhubung.', 'error');
+            if (!isGSheetConfigured()) {
+                showToast('URL Google Apps Script belum diisi di check_driver.html.', 'error');
                 return;
             }
-            await syncMasterDataFromSupabase();
-            await syncReportsFromSupabase();
-            showToast('Data terbaru berhasil ditarik dari Cloud!', 'success');
-        }
-
-        async function syncMasterDataFromSupabase() {
-            if (!supabaseClient) return;
-            try {
-                const { data, error } = await supabaseClient
-                    .from('app_settings')
-                    .select('payload')
-                    .eq('id', 'global_master')
-                    .maybeSingle();
-                if (error) throw error;
-                if (data && data.payload) {
-                    const p = data.payload;
-                    if (Array.isArray(p.fleets) && p.fleets.length) {
-                        state.fleets = p.fleets;
-                        if (!state.fleets.some(f => f.id === state.activeFleetId)) {
-                            state.activeFleetId = state.fleets[0].id;
-                        }
-                    }
-                    if (Array.isArray(p.masterOutlets)) {
-                        state.masterOutlets = p.masterOutlets;
-                        state.routes = state.masterOutlets.map(o => {
-                            const existing = state.routes.find(r => r.id === o.id);
-                            return existing || { ...o, visited: false, time: '' };
-                        });
-                    }
-                    if (p.adminPin) state.adminPin = p.adminPin;
-                    saveState();
-                    renderAll();
-                }
-            } catch (err) {
-                console.error('Gagal menarik master dari Supabase:', err);
-            }
+            await syncMasterDataFromGSheet();
+            await syncReportsFromGSheet();
+            showToast('Data terbaru berhasil ditarik dari Google Sheets!', 'success');
         }
 
         function loadState() {
@@ -1120,7 +1098,7 @@
             if (tabName === 'pengiriman') setTimeout(initPODSignatureCanvas, 50);
             if (tabName === 'report') {
                 renderReport();
-                if (supabaseClient) syncReportsFromSupabase();
+                if (isGSheetConfigured()) syncReportsFromGSheet();
             }
             toggleMobileSidebar(false);
         }
@@ -1309,7 +1287,7 @@
             state.fleets.push(newFleet);
             state.activeFleetId = newFleet.id;
             saveState();
-            uploadMasterDataToSupabase();
+            uploadMasterDataToGSheet();
             renderSavedFleetsList();
             renderAll();
             showToast('Kru & armada baru ditambahkan.', 'success');
@@ -1323,7 +1301,7 @@
             f.vehicleType = document.getElementById('input-vehicle-type').value.trim() || f.vehicleType;
             f.pin = document.getElementById('input-driver-pin').value.trim() || '1234';
             saveState();
-            uploadMasterDataToSupabase();
+            uploadMasterDataToGSheet();
             document.getElementById('driver-edit-box').classList.add('hidden');
             renderAll();
             showToast('Profil kru & armada diperbarui.', 'success');
@@ -1337,7 +1315,7 @@
             state.fleets = state.fleets.filter(f => f.id !== id);
             if (state.activeFleetId === id) state.activeFleetId = state.fleets[0].id;
             saveState();
-            uploadMasterDataToSupabase();
+            uploadMasterDataToGSheet();
             renderSavedFleetsList();
             renderAll();
             showToast('Armada dihapus.', 'info');
@@ -1474,16 +1452,6 @@
             saveState();
             if (route.visited) logActivity(`Selesai kunjungan di ${route.name}`, 'fa-location-dot', 'text-emerald-600');
             renderAll();
-        }
-
-        function loadRoutesFromMaster() {
-            state.routes = state.masterOutlets.map(o => {
-                const existing = state.routes.find(r => r.id === o.id);
-                return existing || { ...o, visited: false, time: '' };
-            });
-            saveState();
-            renderAll();
-            showToast('Rute disinkronkan dari Master Outlet.', 'success');
         }
 
         function setChecklistStatus(id, status) {
@@ -1670,8 +1638,8 @@
             if (!Array.isArray(state.savedReports)) state.savedReports = [];
             state.savedReports.unshift(reportRecord);
 
-            // Kirim otomatis ke backend Supabase (jika terhubung)
-            uploadReportToSupabase(reportRecord);
+            // Kirim otomatis ke Google Sheets
+            uploadReportToGSheet(reportRecord);
 
             // Reset tampilan form kembali ke semula
             state.routes.forEach(r => { r.visited = false; r.time = ''; });
@@ -1736,17 +1704,14 @@
             saveState();
             renderSavedReports();
 
-            if (supabaseClient) {
+            if (isGSheetConfigured()) {
                 try {
-                    const { error } = await supabaseClient
-                        .from('shift_reports')
-                        .delete()
-                        .eq('id', reportId);
-                    if (error) throw error;
-                    showToast('Arsip report dihapus dari lokal & Supabase.', 'success');
+                    const json = await gsheetPost({ action: 'deleteReport', id: reportId });
+                    if (!json.ok) throw new Error(json.error || 'Gagal hapus');
+                    showToast('Arsip report dihapus dari lokal & Google Sheets.', 'success');
                 } catch (err) {
-                    console.error('Supabase delete error:', err);
-                    showToast('Report dihapus di lokal, namun gagal hapus di Supabase.', 'warning');
+                    console.error('GSheet delete error:', err);
+                    showToast('Report dihapus di lokal, namun gagal hapus di Google Sheets.', 'warning');
                 }
             } else {
                 showToast('Arsip report berhasil dihapus.', 'info');
@@ -1843,7 +1808,7 @@
             state.masterOutlets.push(newOut);
             state.routes.push({ ...newOut, visited: false, time: '' });
             saveState();
-            uploadMasterDataToSupabase();
+            uploadMasterDataToGSheet();
             e.target.reset();
             renderAll();
             showToast(`Outlet "${name}" ditambahkan.`, 'success');
@@ -1853,7 +1818,7 @@
             state.masterOutlets = state.masterOutlets.filter(o => o.id !== id);
             state.routes = state.routes.filter(r => r.id !== id);
             saveState();
-            uploadMasterDataToSupabase();
+            uploadMasterDataToGSheet();
             renderAll();
         }
 
@@ -1865,7 +1830,7 @@
             }
             state.adminPin = newPin;
             saveState();
-            uploadMasterDataToSupabase();
+            uploadMasterDataToGSheet();
             showToast('PIN Admin berhasil diperbarui.', 'success');
         }
 
@@ -1971,23 +1936,6 @@
             document.getElementById('kpi-return-count').textContent = `${state.returns.length} Item`;
             document.getElementById('badge-return').textContent = state.returns.length;
             document.getElementById('badge-master-outlet').textContent = state.masterOutlets.length;
-        }
-
-        function renderRoutes() {
-            const container = document.getElementById('route-list');
-            if (!container) return;
-            container.innerHTML = state.routes.map((r, i) => `
-                <div class="p-3.5 rounded-xl border ${r.visited ? 'border-emerald-200 bg-emerald-50/50' : 'border-slate-200 bg-slate-50'} flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                        <p class="text-sm font-bold text-slate-900">${i + 1}. ${r.name}</p>
-                        <p class="text-xs text-slate-500 truncate">${r.address}</p>
-                        ${r.time ? `<p class="text-[11px] font-semibold text-emerald-600 mt-0.5"><i class="fa-solid fa-clock mr-1"></i>Dikunjungi: ${r.time}</p>` : ''}
-                    </div>
-                    <button type="button" onclick="toggleRouteVisited('${r.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${r.visited ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-white border border-slate-300 text-slate-700 hover:bg-blue-50 hover:text-blue-700'}">
-                        ${r.visited ? '<i class="fa-solid fa-check mr-1"></i>Selesai' : 'Check-in'}
-                    </button>
-                </div>
-            `).join('') || '<p class="text-xs text-slate-400 italic">Belum ada rute. Klik "Muat dari Master Outlet".</p>';
         }
 
         function renderChecklist() {
@@ -2291,7 +2239,6 @@
         function renderAll() {
             renderHeaderAndProfile();
             renderKPIs();
-            renderRoutes();
             renderChecklist();
             initSignatureCanvas();
             renderOutletSelects();
@@ -2303,9 +2250,9 @@
 
         window.onload = () => {
             renderAll();
-            if (initSupabaseClient()) {
-                syncMasterDataFromSupabase();
-                syncReportsFromSupabase();
+            if (isGSheetConfigured()) {
+                syncMasterDataFromGSheet();
+                syncReportsFromGSheet();
             }
             if (!sessionStorage.getItem('check_driver_logged_in')) {
                 openLoginModal(false);
