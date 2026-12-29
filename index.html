@@ -804,10 +804,20 @@
         // KONFIGURASI BACKEND GOOGLE SHEETS (APPS SCRIPT WEB APP)
         // Tempel URL Web App hasil deploy dari google_apps_script_backend.gs di sini
         // =========================================================================
-        const GSHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyXuZOy8oQVZg6PGxcs8y-7ePr_X7lOQI2AQ1u0vxUnqbeOcXFFnbJIx2YOm6M-xxbO/exec';
+        const GSHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbw1g0FryTbnucMRlQv7pJ-xDmOdOtYjw1P96kYm_fP2OuET-QH--yzIXPW1ZCTAF8Af/exec';
 
         function isGSheetConfigured() {
             return GSHEET_WEBAPP_URL && GSHEET_WEBAPP_URL.startsWith('https://script.google.com/');
+        }
+
+        function fixDriveUrl(url) {
+            if (!url || typeof url !== 'string') return '';
+            if (url.startsWith('data:image')) return url;
+            const match = url.match(/[?&]id=([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (url.includes('drive.google.com') && match && match[1]) {
+                return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+            }
+            return url;
         }
 
         const DEFAULT_CHECKLIST = [
@@ -1677,7 +1687,7 @@
                             <p class="text-xs text-slate-500">Kenek: ${r.kenek} • ${r.vehicleType}</p>
                         </div>
                         <div class="flex items-center gap-2">
-                            ${r.signatureData ? `<img src="${r.signatureData}" onclick="openImageModal('${r.signatureData}','TTD ${r.driver} (${r.date})')" class="h-12 w-24 object-contain bg-white border border-slate-200 rounded-lg cursor-pointer" title="Lihat TTD">` : '<span class="text-[11px] text-slate-400 italic">Tanpa TTD</span>'}
+                            ${r.signatureData ? `<img src="${fixDriveUrl(r.signatureData)}" onclick="openImageModal('${fixDriveUrl(r.signatureData)}','TTD ${r.driver} (${r.date})')" class="h-12 w-24 object-contain bg-white border border-slate-200 rounded-lg cursor-pointer" title="Lihat TTD">` : '<span class="text-[11px] text-slate-400 italic">Tanpa TTD</span>'}
                             <div class="flex flex-col gap-1.5 shrink-0">
                                 <button type="button" onclick="exportSavedReportPDF('${r.id}')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
                                     <i class="fa-solid fa-file-pdf"></i> Lihat PDF
@@ -2099,8 +2109,8 @@
                         <td style="border:1px solid #cbd5e1;padding:6px 8px;">${p.status}</td>
                         <td style="border:1px solid #cbd5e1;padding:6px 8px;">${p.receiver}</td>
                         <td style="border:1px solid #cbd5e1;padding:6px 8px;">${p.notes || '-'}</td>
-                        <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:center;">${photos.length ? photos.map(src => `<img src="${src}" style="height:44px;width:44px;object-fit:cover;border-radius:4px;margin:2px;">`).join('') : '-'}</td>
-                        <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:center;">${p.signature ? `<img src="${p.signature}" style="height:38px;max-width:90px;object-fit:contain;">` : '-'}</td>
+                        <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:center;">${photos.length ? photos.map(src => `<img src="${fixDriveUrl(src)}" style="height:44px;width:44px;object-fit:cover;border-radius:4px;margin:2px;">`).join('') : '-'}</td>
+                        <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:center;">${p.signature ? `<img src="${fixDriveUrl(p.signature)}" style="height:38px;max-width:90px;object-fit:contain;">` : '-'}</td>
                     </tr>
                 `;
                 }).join('')
@@ -2113,7 +2123,7 @@
                         <td style="border:1px solid #cbd5e1;padding:6px 8px;">${ret.product}</td>
                         <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:center;">${ret.qty}</td>
                         <td style="border:1px solid #cbd5e1;padding:6px 8px;">${ret.reason}</td>
-                        <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:center;">${(ret.photos && ret.photos.length) ? ret.photos.map(src => `<img src="${src}" style="height:44px;width:44px;object-fit:cover;border-radius:4px;margin:2px;">`).join('') : '-'}</td>
+                        <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:center;">${(ret.photos && ret.photos.length) ? ret.photos.map(src => `<img src="${fixDriveUrl(src)}" style="height:44px;width:44px;object-fit:cover;border-radius:4px;margin:2px;">`).join('') : '-'}</td>
                     </tr>
                 `).join('')
                 : `<tr><td colspan="6" style="border:1px solid #cbd5e1;padding:8px;text-align:center;color:#64748b;">Tidak ada barang return.</td></tr>`;
@@ -2204,7 +2214,7 @@
                     <div class="sig-box">
                         <div class="sig-card">
                             <p style="margin:0 0 6px 0;font-weight:bold;">Tanda Tangan Driver</p>
-                            ${r.signatureData ? `<img src="${r.signatureData}" style="height:70px;max-width:180px;object-fit:contain;border:1px solid #cbd5e1;padding:4px;border-radius:4px;">` : '<div style="height:70px;border:1px dashed #cbd5e1;border-radius:4px;line-height:70px;color:#94a3b8;">Tanpa TTD</div>'}
+                            ${r.signatureData ? `<img src="${fixDriveUrl(r.signatureData)}" style="height:70px;max-width:180px;object-fit:contain;border:1px solid #cbd5e1;padding:4px;border-radius:4px;">` : '<div style="height:70px;border:1px dashed #cbd5e1;border-radius:4px;line-height:70px;color:#94a3b8;">Tanpa TTD</div>'}
                             <p style="margin:6px 0 0 0;font-weight:bold;">${r.driver}</p>
                         </div>
                     </div>
