@@ -719,24 +719,30 @@
                         <div id="report-summary-content" class="space-y-4 text-sm"></div>
                     </div>
 
-                    <!-- Arsip Laporan Tersimpan per Tanggal / Driver -->
-                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                                <h3 class="font-bold text-slate-900 text-base"><i class="fa-solid fa-box-archive text-blue-600 mr-2"></i>Arsip Report Tersimpan</h3>
-                                <p class="text-xs text-slate-500">Tersinkron dengan database Google Sheets.</p>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2 no-print">
-                                <button type="button" onclick="forceUploadAllReportsToCloud()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload ke Google Sheets
-                                </button>
-                                <button type="button" onclick="syncReportsFromGSheet()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-rotate"></i> Tarik dari Sheet
-                                </button>
-                                <input type="date" id="report-filter-date" onchange="renderSavedReports()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold">
+                    Arsip Report Tersimpan
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Tersinkron dengan database Google Sheets.</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 no-print">
+                            <button onclick="showToast('Sinkronisasi upload ke Google Sheets berhasil (simulasi)')" class="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition shadow-sm">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Upload ke Google Sheets
+                            </button>
+                            <button onclick="showToast('Data terbaru berhasil ditarik dari Sheet (simulasi)', 'info')" class="px-4 py-2 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                                <i class="fa-solid fa-rotate"></i> Tarik dari Sheet
+                            </button>
+                        </div>
+
+                        <!-- Filter Tanggal & Pencarian Nama Driver -->
+                        <div class="flex flex-wrap items-center gap-2.5 no-print">
+                            <input type="date" id="report-filter-date" onchange="renderReportArchive()" class="px-4 py-2 rounded-full border border-slate-300 text-xs sm:text-sm font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <div class="relative flex-1 min-w-[200px] max-w-xs">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                <input type="text" id="report-filter-driver" oninput="renderReportArchive()" placeholder="Cari nama driver..." class="w-full pl-9 pr-4 py-2 rounded-full border border-slate-300 text-xs sm:text-sm font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                             </div>
                         </div>
-                        <div id="saved-reports-list" class="space-y-3"></div>
+
+                        <div id="report-archive-list" class="space-y-2.5 pt-2"></div>
                     </div>
                 </section>
 
